@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TenseWise</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F4EE;--bg2:#EDEAE0;--bg3:#E0DBD0;--white:#FFF;
+  --coral:#FF5733;--coral2:#FF7050;--corall:#FFF1ED;
+  --amber:#C8820A;--amberl:#FEF5DE;
+  --teal:#0F9070;--teall:#E0F4EE;
+  --indigo:#4A40E0;--indigol:#ECEDFB;
+  --rose:#D93060;--rosel:#FDEAF1;
+  --ink:#16142A;--ink2:#403E58;--ink3:#858298;
+  --bd:#DAD5C8;--bd2:#BCB6A8;
+  --r:14px;--rs:10px;--rx:7px;
+  --s1:0 2px 8px rgba(0,0,0,.07),0 4px 18px rgba(0,0,0,.06);
+  --s2:0 8px 36px rgba(0,0,0,.13);
+}
+
+/* Fox Lottie — square size per slot (never stretch in flex) */
+dotlottie-wc{display:block;flex-shrink:0!important;min-width:0;overflow:visible}
+.fox-wrap{display:inline-block;flex-shrink:0!important;flex-grow:0;line-height:0;overflow:visible;vertical-align:middle}
+.fox-wrap[data-fox-size="300"]{width:300px;height:300px;min-width:300px;min-height:300px}
+.fox-wrap[data-fox-size="300"] dotlottie-wc{width:300px!important;height:300px!important;min-width:300px!important;min-height:300px!important;max-width:300px!important;max-height:300px!important}
+.fox-wrap[data-fox-size="160"]{width:160px;height:160px;min-width:160px;min-height:160px}
+.fox-wrap[data-fox-size="160"] dotlottie-wc{width:160px!important;height:160px!important;min-width:160px!important;min-height:160px!important;max-width:160px!important;max-height:160px!important}
+.fox-wrap[data-fox-size="90"]{width:90px;height:90px;min-width:90px;min-height:90px}
+.fox-wrap[data-fox-size="90"] dotlottie-wc{width:90px!important;height:90px!important;min-width:90px!important;min-height:90px!important;max-width:90px!important;max-height:90px!important}
+.fox-wrap[data-fox-size="72"]{width:72px;height:72px;min-width:72px;min-height:72px;border-radius:50%;overflow:hidden}
+.fox-wrap[data-fox-size="72"] dotlottie-wc{width:72px!important;height:72px!important;min-width:72px!important;min-height:72px!important;max-width:72px!important;max-height:72px!important}
+.fox-wrap[data-fox-size="60"]{width:60px;height:60px;min-width:60px;min-height:60px}
+.fox-wrap[data-fox-size="60"] dotlottie-wc{width:60px!important;height:60px!important;min-width:60px!important;min-height:60px!important;max-width:60px!important;max-height:60px!important}
+.fmap-intro .fox-wrap,.prac-kai .fox-wrap,.kph .fox-wrap,.kb-lottie .fox-wrap{flex-shrink:0!important}
+html,body{height:100%;font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;animation:bf 13s ease-in-out infinite}
+.b1{width:700px;height:700px;background:rgba(255,87,51,.06);top:-250px;right:-200px}
+.b2{width:500px;height:500px;background:rgba(74,64,224,.05);bottom:-100px;left:-100px;animation-delay:-5s}
+.b3{width:400px;height:400px;background:rgba(15,144,112,.05);top:35%;right:0;animation-delay:-9s}
+@keyframes bf{0%,100%{transform:translateY(0)scale(1)}50%{transform:translateY(-28px)scale(1.05)}}
+
+.app{position:relative;z-index:1;min-height:100vh;width:100vw}
+.scr{display:none;width:100%;min-height:100vh}
+.scr.on{display:block}
+
+/* ═══ LANDING ═══ */
+.land-nav{display:flex;align-items:center;justify-content:space-between;padding:20px 48px}
+.land-brand{font-family:'Nunito',sans-serif;font-weight:900;font-size:22px}
+.land-brand em{color:var(--coral);font-style:normal}
+.land-school{font-size:10.5px;color:var(--ink3);text-align:right;line-height:1.5}
+.land-school strong{color:var(--ink2);display:block}
+.hero{display:grid;grid-template-columns:1fr 480px;gap:60px;align-items:center;padding:40px 48px 60px;max-width:1400px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:var(--corall);color:var(--coral);border:1px solid rgba(255,87,51,.2);border-radius:24px;padding:6px 16px;font-size:12px;font-weight:700;margin-bottom:20px}
+.hero-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:54px;line-height:.92;letter-spacing:-2.5px;margin-bottom:18px}
+.hero-title em{color:var(--coral);font-style:normal;display:block}
+.hero-title span{color:var(--indigo);font-size:40px}
+.hero-sub{font-size:17px;color:var(--ink2);line-height:1.65;margin-bottom:30px;max-width:500px}
+.hero-form{display:flex;gap:10px;margin-bottom:14px}
+.hero-inp{flex:1;padding:15px 20px;border:2px solid var(--bd2);border-radius:var(--rs);font-size:16px;background:var(--white);color:var(--ink);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s;box-shadow:var(--s1)}
+.hero-inp:focus{border-color:var(--coral)}
+.hero-go{padding:15px 32px;border-radius:var(--rs);border:none;background:var(--coral);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;cursor:pointer;transition:all .18s;white-space:nowrap}
+.hero-go:hover{background:var(--coral2);transform:translateY(-2px);box-shadow:0 6px 22px rgba(255,87,51,.32)}
+.hero-note{font-size:12px;color:var(--ink3)}
+.kai-card{background:var(--white);border-radius:24px;padding:28px;box-shadow:var(--s2);border:1px solid var(--bd)}
+.kc-top{display:flex;align-items:center;gap:14px;margin-bottom:14px;overflow:visible;min-height:300px}
+.kc-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:17px}
+.kc-role{font-size:11.5px;color:var(--ink3)}
+.kc-msg{background:var(--bg2);border-radius:12px 12px 12px 4px;padding:14px 16px;font-size:14px;line-height:1.6;color:var(--ink2);border:1px solid var(--bd)}
+.kc-msg b{color:var(--coral)}
+.stats{display:flex;gap:0;background:var(--white);border-radius:var(--r);border:1px solid var(--bd);overflow:hidden;margin-top:16px;box-shadow:var(--s1)}
+.st{flex:1;padding:16px;text-align:center;border-right:1px solid var(--bd)}
+.st:last-child{border-right:none}
+.st-n{font-family:'Nunito',sans-serif;font-weight:900;font-size:26px;color:var(--coral)}
+.st-l{font-size:10.5px;color:var(--ink2);margin-top:1px}
+
+/* units preview */
+.units-section{background:var(--ink);padding:52px 48px;position:relative;overflow:hidden}
+.units-section::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 10% 50%,rgba(255,87,51,.1),transparent 60%)}
+.us-inner{max-width:1300px;margin:0 auto;position:relative;z-index:1}
+.us-eyebrow{font-size:11px;font-weight:700;color:rgba(255,87,51,.8);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.us-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:38px;color:#fff;letter-spacing:-1px;margin-bottom:8px}
+.us-sub{font-size:15px;color:rgba(255,255,255,.5);margin-bottom:36px;max-width:500px}
+.unit-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.uc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:18px}
+.uc-num{font-family:'Nunito',sans-serif;font-weight:900;font-size:11px;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.uc-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;color:#fff;margin-bottom:6px}
+.uc-desc{font-size:12px;color:rgba(255,255,255,.5);line-height:1.5}
+.uc-tag{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;margin-top:10px}
+
+/* LEVELS */
+.levels-section{padding:52px 48px;background:var(--bg)}
+.ls-inner{max-width:1300px;margin:0 auto}
+.sec-ey{font-size:11px;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.sec-h{font-family:'Nunito',sans-serif;font-weight:900;font-size:38px;letter-spacing:-1px;margin-bottom:10px;line-height:1.05}
+.sec-s{font-size:15px;color:var(--ink2);margin-bottom:32px;max-width:520px;line-height:1.6}
+.level-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lc{background:var(--white);border:2px solid var(--bd);border-radius:var(--r);padding:24px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.lc:hover{transform:translateY(-5px);box-shadow:var(--s2)}
+.lc-bar{position:absolute;top:0;left:0;right:0;height:4px}
+.lc-badge{display:inline-flex;border-radius:20px;padding:3px 11px;font-size:10.5px;font-weight:700;margin-bottom:10px}
+.lc-g{font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;margin-bottom:4px}
+.lc-d{font-size:13px;color:var(--ink2);margin-bottom:12px;line-height:1.45}
+.lc-vocab{font-size:12px;color:var(--ink3);font-style:italic}
+.lc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.ltag{font-size:10.5px;padding:3px 9px;border-radius:20px;font-weight:600}
+.tg{background:var(--teall);color:var(--teal)}.tm{background:var(--indigol);color:var(--indigo)}.ta{background:var(--corall);color:var(--coral)}
+
+.author-bar{display:flex;align-items:center;justify-content:space-between;padding:28px 48px;background:var(--ink);gap:20px}
+.ab-name{font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;color:#fff;margin-bottom:2px}
+.ab-school{font-size:13px;color:rgba(255,255,255,.5)}
+.ab-lbl{font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.ab-btn{padding:12px 26px;border-radius:var(--rs);border:2px solid rgba(255,255,255,.2);background:transparent;color:#fff;font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all .18s}
+.ab-btn:hover{background:var(--coral);border-color:var(--coral)}
+
+/* ═══ GRADE ═══ */
+.grade-scr{width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 24px;background:var(--bg)}
+.grade-inner{width:100%;max-width:860px}
+.grade-h{font-family:'Nunito',sans-serif;font-weight:900;font-size:32px;margin-bottom:8px;text-align:center}
+.grade-s{font-size:15px;color:var(--ink2);text-align:center;margin-bottom:36px;line-height:1.6}
+.grade-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.gc{background:var(--white);border:2px solid var(--bd);border-radius:var(--r);padding:22px;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;box-shadow:var(--s1)}
+.gc:hover{border-color:var(--coral);transform:translateY(-4px);box-shadow:var(--s2)}
+.gc-bar{position:absolute;top:0;left:0;right:0;height:4px}
+.gc-badge{display:inline-flex;background:var(--amberl);color:var(--amber);border-radius:20px;padding:3px 10px;font-size:10.5px;font-weight:700;margin-bottom:9px}
+.gc-g{font-family:'Nunito',sans-serif;font-weight:900;font-size:21px;margin-bottom:3px}
+.gc-d{font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.gc-vocab{font-size:11px;color:var(--ink3);font-style:italic;margin-bottom:10px}
+.gc-tags{display:flex;flex-wrap:wrap;gap:5px}
+.gtag{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600}
+
+/* ═══ VOICE CHOICE ═══ */
+.voice-scr{width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:48px 24px;background:var(--bg)}
+.voice-inner{width:100%;max-width:720px}
+.voice-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:580px;margin:0 auto 24px}
+.vc{background:var(--white);border:2px solid var(--bd);border-radius:var(--r);padding:28px 22px;cursor:pointer;transition:all .22s;text-align:center;box-shadow:var(--s1)}
+.vc:hover{border-color:var(--coral);transform:translateY(-4px);box-shadow:var(--s2)}
+.vc-icon{font-size:42px;margin-bottom:12px;line-height:1}
+.vc-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;margin-bottom:8px}
+.vc-desc{font-size:13px;color:var(--ink2);line-height:1.55}
+.vc-note{font-size:11px;color:var(--ink3);margin-top:10px;font-style:italic}
+.voice-back{display:block;margin:0 auto;padding:10px 20px;border-radius:var(--rs);border:1.5px solid var(--bd2);background:transparent;color:var(--ink3);font-family:'Nunito',sans-serif;font-weight:700;font-size:13px;cursor:pointer}
+.voice-back:hover{background:var(--bg2);color:var(--ink2)}
+
+/* ═══ GAME SCREEN SHELL ═══ */
+.game-scr{width:100%;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.game-top{background:var(--white);border-bottom:1px solid var(--bd);padding:0 48px;display:flex;align-items:center;gap:20px;height:60px;flex-shrink:0}
+.gt-brand{font-family:'Nunito',sans-serif;font-weight:900;font-size:17px}
+.gt-brand em{color:var(--coral);font-style:normal}
+.gt-prog-wrap{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.gt-prog{height:6px;background:linear-gradient(90deg,var(--coral),var(--amber));border-radius:3px;transition:width .5s ease;width:0%}
+.gt-step{font-size:12.5px;color:var(--ink2);font-weight:600;white-space:nowrap}
+.gt-skip{padding:6px 14px;border-radius:8px;border:1.5px solid var(--bd2);background:transparent;color:var(--ink3);font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;cursor:pointer;transition:all .18s}
+.gt-skip:hover{background:var(--bg2);color:var(--ink2)}
+.gt-map{padding:6px 14px;border-radius:8px;border:1.5px solid var(--bd2);background:transparent;color:var(--ink3);font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;cursor:pointer;transition:all .18s}
+.gt-map:hover{background:var(--bg2);color:var(--ink2)}
+
+/* KAI TEACHER BAR */
+.kai-bar{background:var(--ink);padding:20px 48px;display:flex;align-items:center;gap:24px;flex-shrink:0;position:relative;overflow:visible;min-height:170px}
+.kai-bar::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 50%,rgba(255,87,51,.1),transparent 55%);pointer-events:none}
+.kb-lottie{flex-shrink:0;position:relative;z-index:2;align-self:flex-end;overflow:visible;display:flex;align-items:flex-end;justify-content:center}
+.kb-speech{flex:1;z-index:1}
+.kb-unit{font-size:10px;font-weight:700;color:rgba(255,87,51,.7);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.kb-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:26px;color:#fff;margin-bottom:8px;line-height:1.1}
+.kb-msg{font-size:14.5px;color:rgba(255,255,255,.72);line-height:1.6;max-width:660px}
+.kb-msg b{color:var(--coral);font-weight:700}
+.kb-msg em{color:var(--amber);font-style:normal;font-weight:700}
+
+/* GAME BODY — 2 cols */
+.game-body{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+.gb-left{padding:24px 28px 24px 48px;overflow-y:auto;border-right:1px solid var(--bd)}
+.gb-right{padding:24px 48px 24px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+
+/* ═══ VERB CHAIN ANIMATION ═══ */
+.verb-chain{background:var(--white);border:1.5px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--s1);margin-bottom:14px}
+.vc-title{padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--bd);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.vc-body{padding:20px}
+/* The transformation chain — left to right, each step floating in */
+.chain{display:flex;flex-direction:column;gap:0}
+.chain-step{display:flex;align-items:center;gap:0;opacity:0;transform:translateX(-12px);transition:all .45s ease}
+.chain-step.show{opacity:1;transform:none}
+.chain-step.active .cs-pill{box-shadow:0 0 0 3px rgba(255,87,51,.3)}
+.cs-label{font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;width:140px;flex-shrink:0;padding-right:12px;text-align:right}
+.cs-arrow{font-size:16px;color:var(--bd2);margin:0 4px;flex-shrink:0}
+.cs-pill{display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;border:2px solid;font-family:'Nunito',sans-serif;font-weight:800;font-size:16px;min-width:180px;transition:all .3s}
+.cs-verb{font-size:18px;font-weight:900}
+.cs-formula{font-size:10px;font-weight:600;opacity:.65;margin-left:6px;font-family:'Inter',sans-serif}
+/* connector line between steps */
+.chain-connector{display:flex;align-items:center;padding:2px 0 2px 152px;opacity:0;transition:opacity .3s}
+.chain-connector.show{opacity:1}
+.cc-line{width:2px;height:18px;background:var(--bd);margin-left:16px}
+.cc-op{font-size:10px;color:var(--ink3);margin-left:4px;font-weight:600}
+
+/* color per aspect */
+.pill-base{background:var(--bg2);border-color:var(--bd2);color:var(--ink)}
+.pill-s{background:var(--teall);border-color:rgba(15,144,112,.3);color:var(--teal)}
+.pill-c{background:var(--indigol);border-color:rgba(74,64,224,.3);color:var(--indigo)}
+.pill-p{background:var(--amberl);border-color:rgba(200,130,10,.3);color:var(--amber)}
+.pill-pc{background:var(--rosel);border-color:rgba(217,48,96,.3);color:var(--rose)}
+.pill-pas{background:var(--bg2);border-color:var(--bd2);color:var(--ink2)}
+
+/* ═══ FORMULA ASSEMBLER ═══ */
+.assembler{background:var(--white);border:1.5px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--s1);margin-bottom:14px}
+.asmb-title{padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--bd);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--ink2)}
+.asmb-body{padding:20px;display:flex;flex-direction:column;gap:14px}
+.asmb-row{display:flex;align-items:center;gap:10px}
+.asmb-block{padding:10px 16px;border-radius:9px;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;border:2px solid;opacity:0;transform:translateY(8px) scale(.92);transition:all .38s}
+.asmb-block.show{opacity:1;transform:none}
+.asmb-plus{font-size:20px;color:var(--ink3);opacity:0;transition:opacity .3s;font-weight:300}
+.asmb-plus.show{opacity:1}
+.asmb-eq{font-size:20px;color:var(--ink3);opacity:0;transition:opacity .3s}
+.asmb-eq.show{opacity:1}
+.asmb-result{padding:12px 20px;border-radius:10px;font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;border:2.5px solid;opacity:0;transform:scale(.85);transition:all .45s}
+.asmb-result.show{opacity:1;transform:scale(1);animation:resultBounce .5s ease}
+@keyframes resultBounce{0%{transform:scale(.85)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+/* ═══ TIMELINE ═══ */
+.tl-card{background:var(--white);border:1.5px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--s1)}
+.tl-title{padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--bd);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--ink2)}
+.tl-canvas{position:relative;height:90px;margin:14px 20px 4px}
+.tl-line{position:absolute;top:50%;left:0;right:0;height:2px;background:var(--bd)}
+.tl-now{position:absolute;top:10px;bottom:10px;width:2.5px;background:var(--coral);left:60%}
+.tl-now::after{content:'NOW';position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:800;color:var(--coral)}
+.tl-dot{position:absolute;width:12px;height:12px;border-radius:50%;top:50%;transform:translate(-50%,-50%);border:2.5px solid var(--white);z-index:2}
+.tl-lbl-above{position:absolute;font-size:9.5px;font-weight:700;white-space:nowrap;transform:translateX(-50%);bottom:calc(50% + 11px)}
+.tl-lbl-below{position:absolute;font-size:9.5px;font-weight:700;white-space:nowrap;transform:translateX(-50%);top:calc(50% + 11px)}
+.tl-bar{position:absolute;top:calc(50% - 4px);height:8px;border-radius:4px}
+.tl-cap{text-align:center;font-size:10px;color:var(--ink3);padding:0 18px 12px}
+
+/* ═══ DRAG GAME ═══ */
+.drag-card{background:var(--white);border:1.5px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--s1)}
+.drag-title{padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--bd);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--ink2)}
+.drag-body{padding:16px}
+.drag-sent{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:11px 14px;background:var(--bg);border:1.5px dashed var(--bd2);border-radius:var(--rs);margin-bottom:11px;min-height:50px;transition:all .2s}
+.drag-sent.hover{border-color:var(--coral);background:var(--corall)}
+.ds-w{font-size:15px;font-weight:600;color:var(--ink)}
+.vslot{min-width:90px;height:34px;border-radius:7px;border:2.5px dashed var(--bd2);background:var(--white);display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;color:var(--ink3);transition:all .25s;padding:0 9px}
+.vslot.hover{border-color:var(--coral);background:var(--corall);transform:scale(1.04)}
+.vslot.ok{border:2.5px solid var(--teal);background:var(--teall);color:var(--teal);font-weight:700;animation:slotIn .35s ease}
+@keyframes slotIn{0%{transform:scale(.8)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+.vslot.bad{border-color:var(--coral);background:var(--corall);animation:shk .4s ease}
+@keyframes shk{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.vbank{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.vc{padding:8px 15px;border-radius:7px;border:1.5px solid var(--bd2);background:var(--white);color:var(--ink);font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:grab;user-select:none;touch-action:none;transition:all .18s;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.vc:hover{border-color:var(--coral);transform:translateY(-2px);box-shadow:0 4px 14px rgba(255,87,51,.16)}
+.vc.dragging{opacity:.3;transform:scale(.94)}
+.vc.used{opacity:.25;pointer-events:none}
+.drag-fb{font-size:12.5px;padding:8px 12px;border-radius:var(--rx);margin-top:8px;display:none}
+.drag-fb.on{display:block;animation:fadeU .25s ease}
+@keyframes fadeU{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.fb-ok{background:var(--teall);color:var(--teal);border:1px solid rgba(15,144,112,.2)}
+.fb-no{background:var(--corall);color:var(--coral);border:1px solid rgba(255,87,51,.2)}
+.ghost{position:fixed;pointer-events:none;z-index:9999;opacity:.9;border-radius:8px;padding:8px 15px;background:var(--white);border:2px solid var(--coral);font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;box-shadow:var(--s2);transform:rotate(-3deg)}
+
+/* ═══ EXAMPLES ═══ */
+.ex-card{background:var(--white);border:1.5px solid var(--bd);border-radius:var(--r);overflow:hidden;box-shadow:var(--s1)}
+.ex-title{padding:12px 18px;background:var(--bg2);border-bottom:1px solid var(--bd);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--ink2)}
+.ex-list{padding:14px 18px;display:flex;flex-direction:column;gap:9px}
+.ex-item{padding:10px 13px;background:var(--bg2);border-left:3px solid var(--indigo);border-radius:var(--rx);animation:fadeU .4s ease both}
+.ex-e{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.ex-n{font-size:11px;color:var(--ink3)}
+
+/* ═══ LESSON NAV ═══ */
+.game-nav{padding:14px 48px;display:flex;gap:10px;border-top:1px solid var(--bd);background:var(--white);flex-shrink:0}
+.gnbtn{padding:12px 22px;border-radius:var(--rs);border:none;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all .18s}
+.gn-bk{background:var(--bg3);color:var(--ink2)}.gn-bk:hover{background:var(--bg2)}
+.gn-nx{flex:1;background:var(--coral);color:#fff}.gn-nx:hover{background:var(--coral2)}
+.gn-skip{background:transparent;color:var(--ink3);border:1.5px solid var(--bd2);font-size:13px}.gn-skip:hover{background:var(--bg2);color:var(--ink2)}
+
+/* ═══ FORMULA MAP ═══ */
+.fmap-scr{width:100%;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.fmap-hdr{background:var(--ink);padding:22px 48px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.fmap-title{font-family:'Nunito',sans-serif;font-weight:900;font-size:21px;color:#fff}
+.fmap-sub{font-size:12px;color:rgba(255,255,255,.45);margin-top:2px}
+.fmap-body{flex:1;padding:28px 48px;overflow-y:auto}
+.fmap-intro{background:var(--white);border-radius:var(--r);padding:20px 24px;border:1px solid var(--bd);margin-bottom:22px;box-shadow:var(--s1);display:flex;align-items:center;gap:18px;overflow:visible;min-height:90px}
+.fi-text h3{font-family:'Nunito',sans-serif;font-weight:900;font-size:17px;margin-bottom:4px}
+.fi-text p{font-size:13px;color:var(--ink2);line-height:1.55}
+.fmap-table{width:100%;border-collapse:separate;border-spacing:5px}
+.fmap-table th{padding:9px 13px;background:var(--ink);color:rgba(255,255,255,.65);font-size:11px;font-weight:700;border-radius:7px;text-align:left}
+.fmap-table td:first-child{font-size:11.5px;font-weight:700;color:var(--ink2);padding:9px 13px;background:var(--bg2);border-radius:7px;white-space:nowrap;vertical-align:middle}
+.fmap-table td{padding:5px}
+.fmc{background:var(--white);border:1.5px solid var(--bd);border-radius:9px;padding:11px 13px;cursor:pointer;transition:all .2s;display:block;width:100%;text-align:left}
+.fmc:hover{border-color:var(--coral);transform:scale(1.03);box-shadow:var(--s1)}
+.fmc-f{font-family:'Nunito',sans-serif;font-weight:800;font-size:12px;margin-bottom:2px}
+.fmc-e{font-size:10.5px;color:var(--ink3);font-style:italic}
+.fmc.s{border-color:rgba(15,144,112,.3);background:var(--teall)}.fmc.s .fmc-f{color:var(--teal)}
+.fmc.c{border-color:rgba(74,64,224,.3);background:var(--indigol)}.fmc.c .fmc-f{color:var(--indigo)}
+.fmc.p{border-color:rgba(200,130,10,.3);background:var(--amberl)}.fmc.p .fmc-f{color:var(--amber)}
+.fmc.pc{border-color:rgba(217,48,96,.3);background:var(--rosel)}.fmc.pc .fmc-f{color:var(--rose)}
+.fmap-nav{padding:18px 48px;display:flex;gap:10px;border-top:1px solid var(--bd);background:var(--white);flex-shrink:0}
+
+/* ═══ PRACTICE / EXAM ═══ */
+.prac-scr{width:100%;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.prac-kai{background:var(--ink);padding:14px 48px;display:flex;align-items:center;gap:18px;flex-shrink:0;overflow:visible;min-height:96px}
+.prac-kai .fox-wrap{flex-shrink:0}
+.pk-msg{flex:1;font-size:14px;color:rgba(255,255,255,.72);line-height:1.5}
+.pk-msg b{color:var(--coral)}
+.prac-body{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:32px 48px}
+.prac-bar{display:flex;align-items:center;gap:12px;padding:10px 48px;background:var(--bg2);border-bottom:1px solid var(--bd)}
+.pb-score{font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;color:var(--coral)}
+.pb-label{font-size:10.5px;color:var(--ink2)}
+.pb-prog-wrap{flex:1;height:5px;background:var(--bg3);border-radius:3px}
+.pb-prog{height:5px;background:var(--coral);border-radius:3px;transition:width .4s}
+.pb-skip{padding:6px 14px;border-radius:8px;border:1.5px solid var(--bd2);background:transparent;color:var(--ink3);font-family:'Nunito',sans-serif;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;transition:all .18s}
+.pb-skip:hover{background:var(--bg2);color:var(--ink2)}
+.pcard{background:var(--white);border:1.5px solid var(--bd);border-radius:var(--r);padding:26px;width:100%;max-width:700px;box-shadow:var(--s1);animation:fadeU .3s ease}
+.qbadge{display:inline-block;font-size:10px;font-weight:700;padding:3px 11px;border-radius:20px;background:var(--amberl);color:var(--amber);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.qtext{font-family:'Nunito',sans-serif;font-weight:700;font-size:18px;margin-bottom:10px;line-height:1.4}
+.qsent{font-size:14px;color:var(--ink2);margin-bottom:16px;padding:11px 14px;background:var(--bg2);border-radius:var(--rx);line-height:1.7}
+.fi{background:transparent;border:none;border-bottom:2.5px solid var(--amber);color:var(--amber);font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;width:180px;outline:none;text-align:center;padding:2px 5px}
+.mc{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.mco{padding:12px 15px;border-radius:var(--rx);border:1.5px solid var(--bd);background:var(--bg2);color:var(--ink);font-size:14px;cursor:pointer;transition:all .18s;text-align:left}
+.mco:hover{border-color:var(--coral);background:var(--corall)}
+.mco.ok{border-color:var(--teal);background:var(--teall);color:var(--teal)}
+.mco.no{border-color:var(--coral);background:var(--corall);color:var(--coral)}
+.subbtn{width:100%;padding:13px;border-radius:var(--rs);border:none;background:var(--ink);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all .18s}
+.subbtn:hover{background:var(--ink2)}
+.nxtbtn{width:100%;margin-top:7px;padding:12px;border-radius:var(--rs);border:1.5px solid var(--bd2);background:var(--bg);color:var(--ink2);font-family:'Nunito',sans-serif;font-weight:700;font-size:14px;cursor:pointer;display:none;transition:background .18s}
+.nxtbtn:hover{background:var(--bg2)}
+
+/* RESULT */
+.result-card{background:var(--white);border:1.5px solid var(--bd);border-radius:var(--r);padding:32px;max-width:600px;text-align:center;box-shadow:var(--s2);animation:fadeU .45s ease}
+.rsco{font-family:'Nunito',sans-serif;font-weight:900;font-size:80px;color:var(--coral);line-height:1}
+.rtot{font-size:15px;color:var(--ink2);margin-bottom:16px}
+.rmsg{font-family:'Nunito',sans-serif;font-weight:800;font-size:24px;margin-bottom:5px}
+.rsub{font-size:14px;color:var(--ink2);margin-bottom:22px}
+.rbtns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.rcert{background:var(--ink);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;padding:13px 28px;border-radius:var(--rs);border:none;cursor:pointer;font-size:14px;transition:all .18s}
+.rcert:hover{background:var(--ink2);transform:translateY(-1px)}
+.rret{background:var(--bg3);color:var(--ink2);font-family:'Nunito',sans-serif;font-weight:700;padding:13px 22px;border-radius:var(--rs);border:1px solid var(--bd);cursor:pointer;font-size:14px}
+
+/* CERTIFICATE */
+@media print{
+  @page{size:letter portrait;margin:12mm}
+  html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
+  .blob,.kai-float,.nopr,.audio-toggle{display:none!important;visibility:hidden!important}
+  .app{min-height:0;width:100%!important;position:static!important}
+  .scr{display:none!important;visibility:hidden!important;height:0!important;overflow:hidden!important}
+  #sc-cert{display:block!important;visibility:visible!important;height:auto!important;overflow:visible!important;min-height:0!important;width:100%!important;position:static!important}
+  #sc-cert .cert-outer{padding:0!important;margin:0!important;background:#fff!important;min-height:0!important;width:100%!important;display:block!important}
+  #sc-cert .cert-box{max-width:none!important;width:100%!important;margin:0 auto!important;padding:10mm 12mm!important;box-shadow:none!important;border-radius:0!important;border:2.5px solid #16142A!important;page-break-inside:avoid;break-inside:avoid}
+  .cname{font-size:28px!important}
+  .cht{font-size:24px!important}
+  .csv-n{font-size:24px!important}
+  dotlottie-wc{display:none!important}
+}
+.cert-outer{display:flex;flex-direction:column;align-items:center;padding:40px 24px 80px;background:var(--bg)}
+.cert-box{background:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:44px;max-width:660px;width:100%;position:relative;color:var(--ink);box-shadow:var(--s2)}
+.ccr{position:absolute;width:46px;height:46px;border-color:var(--coral);border-style:solid}
+.ccr.tl{top:15px;left:15px;border-width:3px 0 0 3px}.ccr.tr{top:15px;right:15px;border-width:3px 3px 0 0}
+.ccr.bl{bottom:15px;left:15px;border-width:0 0 3px 3px}.ccr.br{bottom:15px;right:15px;border-width:0 3px 3px 0}
+.clo{font-family:'Nunito',sans-serif;font-weight:900;font-size:22px;text-align:center;margin-bottom:3px}
+.clo em{color:var(--coral);font-style:normal}
+.csc{font-size:11px;color:#666;text-align:center;margin-bottom:22px;line-height:1.5}
+.cdiv{height:2px;background:linear-gradient(90deg,transparent,var(--ink),transparent);margin-bottom:22px}
+.cey{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#999;text-align:center;margin-bottom:7px}
+.cht{font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;text-align:center;margin-bottom:16px}
+.cnw{text-align:center;margin-bottom:18px}
+.cname{font-family:'Nunito',sans-serif;font-weight:900;font-size:32px;border-bottom:2.5px solid var(--ink);padding:0 22px 8px;display:inline-block}
+.cbody{font-size:13.5px;color:#444;text-align:center;line-height:1.8;margin-bottom:22px}
+.cgb{display:inline-block;background:var(--ink);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;padding:4px 14px;border-radius:20px}
+.cst{display:flex;justify-content:center;gap:28px;margin-bottom:22px}
+.csv-n{font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:var(--coral)}
+.csv-l{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+.cdiv2{height:1px;background:#e5e5e5;margin-bottom:17px}
+.cft{display:flex;justify-content:space-between;align-items:flex-end}
+.cau{font-size:11.5px;color:#555;line-height:1.6}
+.cau strong{color:var(--ink);display:block;font-size:12.5px}
+.cseal{width:52px;height:52px;border-radius:50%;background:var(--ink);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Nunito',sans-serif;font-weight:900;font-size:9.5px;text-align:center;line-height:1.3;padding:5px}
+.cdt{text-align:right;font-size:11.5px;color:#555;line-height:1.6}
+.cdt strong{color:var(--ink);display:block}
+.pbtn{background:var(--coral);color:#fff;border:none;font-family:'Nunito',sans-serif;font-weight:800;padding:13px 30px;border-radius:var(--rs);cursor:pointer;font-size:14px;margin-top:20px}
+.bkbtn{background:var(--bg3);color:var(--ink2);border:1px solid var(--bd);font-family:'Nunito',sans-serif;font-weight:700;padding:11px 24px;border-radius:var(--rs);cursor:pointer;font-size:13px;margin-top:10px}
+
+
+/* ── AUDIO TOGGLE — prominent, easy to spot ── */
+.audio-toggle{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 16px;border-radius:20px;border:2px solid var(--bd2);
+  background:var(--bg3);color:var(--ink3);
+  font-family:'Nunito',sans-serif;font-weight:800;font-size:12.5px;
+  cursor:pointer;transition:all .22s;white-space:nowrap;
+  letter-spacing:.01em;
+}
+.audio-toggle:hover{border-color:var(--coral);color:var(--coral);background:var(--corall);}
+.audio-toggle.audio-on{
+  background:var(--coral);color:#fff;border-color:var(--coral);
+  box-shadow:0 3px 14px rgba(255,87,51,.35);
+  animation:audioGlow 2.5s ease-in-out infinite;
+}
+@keyframes audioGlow{
+  0%,100%{box-shadow:0 3px 14px rgba(255,87,51,.35)}
+  50%{box-shadow:0 3px 22px rgba(255,87,51,.6)}
+}
+.kai-float{position:fixed;bottom:24px;right:24px;z-index:1000;flex-direction:column;align-items:flex-end;gap:8px;display:none;overflow:visible}
+.kai-float.show{display:flex}
+.kai-panel{background:var(--white);border:1.5px solid var(--bd);border-radius:16px;box-shadow:var(--s2);width:290px;overflow:hidden;display:none;flex-direction:column}
+.kai-panel.open{display:flex;animation:fadeU .28s ease}
+.kph{padding:11px 13px;background:var(--ink);display:flex;align-items:center;gap:8px;overflow:visible}
+.kph .fox-wrap{flex-shrink:0}
+.kph-title{font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:#fff;flex:1}
+.kph-close{background:none;border:none;color:rgba(255,255,255,.55);cursor:pointer;font-size:16px}
+.kph-close:hover{color:#fff}
+.kpf{padding:11px 13px;min-height:70px;max-height:180px;overflow-y:auto}
+.km{background:var(--bg2);border:1px solid var(--bd);border-radius:10px 10px 10px 2px;padding:9px 11px;font-size:12px;line-height:1.55;color:var(--ink2)}
+.km b{color:var(--coral)}
+.ku{background:var(--corall);border:1px solid rgba(255,87,51,.18);border-radius:10px 10px 2px 10px;padding:8px 11px;font-size:12px;color:var(--coral);text-align:right;margin-top:5px}
+.kpc{padding:8px 12px;display:flex;gap:5px;border-top:1px solid var(--bd)}
+.kp-inp{flex:1;border:1.5px solid var(--bd2);border-radius:7px;padding:7px 10px;font-size:12px;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.kp-inp:focus{border-color:var(--coral)}
+.kp-go{background:var(--coral);border:none;border-radius:7px;padding:7px 11px;color:#fff;cursor:pointer;font-size:13px;font-weight:700}
+.kai-fab{width:72px;height:72px;border-radius:50%;border:2px solid var(--bd);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--s2);overflow:hidden;transition:all .22s;position:relative;padding:0}
+.kai-fab:hover{transform:scale(1.08);box-shadow:0 8px 28px rgba(255,87,51,.28);border-color:var(--coral)}
+.kai-fab-wrap{position:relative;overflow:visible}
+.kai-badge{position:absolute;top:-2px;right:-2px;width:16px;height:16px;background:var(--coral);border-radius:50%;border:2px solid var(--white);display:none;align-items:center;justify-content:center;font-size:8px;color:#fff;font-weight:700;z-index:2}
+.kai-badge.show{display:flex}
+.continue-bar{display:none;margin-top:12px;padding:12px 16px;background:var(--indigol);border:1px solid rgba(74,64,224,.2);border-radius:var(--rs);align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.continue-bar.show{display:flex}
+.continue-bar span{font-size:13px;color:var(--indigo);font-weight:600}
+.continue-go{padding:10px 18px;border-radius:var(--rs);border:none;background:var(--indigo);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
+.continue-go:hover{opacity:.92}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;gap:32px;padding:24px 24px 40px}
+  .hero-title{font-size:40px}
+  .hero-title span{font-size:32px}
+  .land-nav{padding:16px 24px;flex-wrap:wrap;gap:12px}
+  .units-section,.levels-section{padding:40px 24px}
+  .unit-cards{grid-template-columns:repeat(2,1fr)}
+  .level-cards,.grade-cards,.voice-cards{grid-template-columns:1fr}
+  .author-bar{padding:24px;flex-direction:column;text-align:center}
+  .game-top{padding:0 16px;gap:10px;flex-wrap:wrap;height:auto;min-height:60px;padding-top:10px;padding-bottom:10px}
+  .kai-bar{padding:16px 20px;flex-wrap:wrap;min-height:auto;gap:16px}
+  .kb-lottie{margin-bottom:0}
+  .kb-title{font-size:22px}
+  .game-body{grid-template-columns:1fr}
+  .gb-left{padding:20px;border-right:none;border-bottom:1px solid var(--bd)}
+  .gb-right{padding:20px}
+  .fmap-hdr,.fmap-body{padding-left:20px;padding-right:20px}
+  .game-nav{padding:16px 20px}
+}
+@media(max-width:520px){
+  .hero-title{font-size:32px;letter-spacing:-1.5px}
+  .unit-cards{grid-template-columns:1fr}
+  .hero-form{flex-direction:column}
+  .fox-wrap[data-fox-size="300"]{width:220px;height:220px;min-width:220px;min-height:220px}
+  .fox-wrap[data-fox-size="300"] dotlottie-wc{width:220px!important;height:220px!important;min-width:220px!important;min-height:220px!important;max-width:220px!important;max-height:220px!important}
+  .gt-step{display:none}
+  #ai-progress-badge{max-width:180px!important}
+}
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="app">
+
+<!-- ═══ LANDING ═══ -->
+<div class="scr on" id="sc-land">
+  <nav class="land-nav">
+    <div class="land-brand">Tense<em>Wise</em></div>
+    <div style="display:flex;align-items:center;gap:16px">
+      <button class="audio-toggle audio-on" onclick="toggleAudio()">🔊 Dictation ON</button>
+      <div class="land-school"><strong>Kulybekova Axaule</strong>School №17 named after G. Muratbayev</div>
+    </div>
+  </nav>
+  <div class="hero">
+    <div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px">
+        <div class="hero-badge">🤖 AI-Powered · Adaptive Learning</div>
+        <div class="hero-badge" style="background:var(--indigol);color:var(--indigo);border-color:rgba(74,64,224,.2)">📚 Kulybekova Axaule Methodology · Kazakhstan</div>
+      </div>
+      <h1 class="hero-title">Master English<br><em>Verb Tenses</em><span>with AI.</span></h1>
+      <p class="hero-sub">Kai is an <strong>AI grammar agent</strong> that adapts to your progress in real time. 8 formulas. 16 tenses. Animated explanations. Kai tracks every answer and personalises what you see next.</p>
+      <div class="hero-form">
+        <input class="hero-inp" type="text" id="sname" placeholder="Enter your name to begin…" maxlength="40" autocomplete="off">
+        <button class="hero-go" onclick="startApp()">Start →</button>
+      </div>
+      <p class="hero-note">Free · No sign-up · Works on any device</p>
+      <div class="continue-bar" id="continue-bar">
+        <span>Welcome back, <strong id="continue-name"></strong>! Pick up where you left off.</span>
+        <button class="continue-go" onclick="continueSession()">Continue →</button>
+      </div>
+    </div>
+    <div>
+      <div class="kai-card">
+        <div class="kc-top">
+          <span class="fox-wrap" data-fox-size="300"><dotlottie-wc src="https://lottie.host/7039c997-0baf-456c-83bd-cc0320155d5b/lfzDT5Nqn2.lottie" autoplay loop></dotlottie-wc></span>
+          <div><div class="kc-name">Kai</div><div class="kc-role">Your Grammar Guide</div></div>
+        </div>
+        <div class="kc-msg">I'm <b>Kai</b> — an AI grammar agent. I watch every answer you give, track which formulas you struggle with, and adapt my explanations in real time. Take <b>KNOW → known → has known → had known.</b> I animate every step and adjust to your pace.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+          <div style="padding:9px 12px;background:var(--corall);border-radius:var(--rx);border:1px solid rgba(255,87,51,.2)"><div style="font-size:10px;font-weight:700;color:var(--coral);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px">Adaptive AI</div><div style="font-size:12px;color:var(--ink2)">Adjusts difficulty based on your accuracy</div></div>
+          <div style="padding:9px 12px;background:var(--indigol);border-radius:var(--rx);border:1px solid rgba(74,64,224,.2)"><div style="font-size:10px;font-weight:700;color:var(--indigo);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px">Progress Tracking</div><div style="font-size:12px;color:var(--ink2)">Kai remembers your weak spots</div></div>
+          <div style="padding:9px 12px;background:var(--teall);border-radius:var(--rx);border:1px solid rgba(15,144,112,.2)"><div style="font-size:10px;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px">Live Animation</div><div style="font-size:12px;color:var(--ink2)">Formulas build step by step</div></div>
+          <div style="padding:9px 12px;background:var(--amberl);border-radius:var(--rx);border:1px solid rgba(200,130,10,.2)"><div style="font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px">Voice Narration</div><div style="font-size:12px;color:var(--ink2)">Kai reads every explanation aloud</div></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="st"><div class="st-n">8</div><div class="st-l">Formulas</div></div>
+        <div class="st"><div class="st-n">16</div><div class="st-l">Tenses built</div></div>
+        <div class="st"><div class="st-n">1</div><div class="st-l">Verb → all tenses</div></div>
+        <div class="st"><div class="st-n">🎓</div><div class="st-l">Certificate</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="units-section">
+    <div class="us-inner">
+      <div class="us-eyebrow">How it works</div>
+      <h2 class="us-title">5 units. Same formulas. Any grade.</h2>
+      <p class="us-sub">Every grade learns the same 8 formulas. Only the vocabulary changes — simple words for younger grades, academic language for older.</p>
+      <div class="unit-cards">
+        <div class="uc"><div class="uc-num">Unit 1</div><div class="uc-title">The Base Verb</div><div class="uc-desc">Meet V1, V2, V3, V-ing. Everything in English comes from these four forms.</div><div class="uc-tag" style="background:rgba(15,144,112,.15);color:#3DD9A4">Foundation</div></div>
+        <div class="uc"><div class="uc-num">Unit 2</div><div class="uc-title">TIME</div><div class="uc-desc">Present, Past, Future — three positions on the timeline. Watch the verb shift.</div><div class="uc-tag" style="background:rgba(74,64,224,.15);color:#8B81F8">Time axis</div></div>
+        <div class="uc"><div class="uc-num">Unit 3</div><div class="uc-title">ASPECT</div><div class="uc-desc">Simple, Continuous, Perfect, Perfect Continuous — four ways to describe an action.</div><div class="uc-tag" style="background:rgba(200,130,10,.15);color:#F5A623">Aspect</div></div>
+        <div class="uc"><div class="uc-num">Unit 4</div><div class="uc-title">The Builder</div><div class="uc-desc">Pick TIME + ASPECT and watch the formula assemble. Build all 16 tenses yourself.</div><div class="uc-tag" style="background:rgba(255,87,51,.15);color:#FF7A5C">🎮 Game</div></div>
+        <div class="uc"><div class="uc-num">Unit 5</div><div class="uc-title">Backwards Reading</div><div class="uc-desc">See a verb in a sentence and decompose it. Identify the formula hidden inside.</div><div class="uc-tag" style="background:rgba(217,48,96,.15);color:#F06090">Detective</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:linear-gradient(135deg,var(--indigo),#2d27a0);padding:52px 48px;position:relative;overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(255,87,51,.15),transparent 60%);pointer-events:none"></div>
+  <div style="max-width:1300px;margin:0 auto;position:relative;z-index:1">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,87,51,.8);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px">AI-Powered Adaptive Learning</div>
+        <h2 style="font-family:'Nunito',sans-serif;font-weight:900;font-size:38px;color:#fff;letter-spacing:-1px;margin-bottom:14px;line-height:1.05">Kai learns<br>how YOU learn.</h2>
+        <p style="font-size:15px;color:rgba(255,255,255,.65);line-height:1.7;margin-bottom:28px">Kai is not a static tutor. He is an AI grammar agent that tracks every answer, detects your weak formulas, and adjusts explanations in real time. The more you interact, the smarter he gets about your gaps.</p>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:flex-start;gap:12px"><div style="width:36px;height:36px;border-radius:50%;background:rgba(255,87,51,.2);border:1.5px solid rgba(255,87,51,.4);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">🎯</div><div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:#fff;margin-bottom:2px">Accuracy tracking</div><div style="font-size:13px;color:rgba(255,255,255,.55)">Kai calculates your accuracy per formula and surfaces the ones you need most</div></div></div>
+          <div style="display:flex;align-items:flex-start;gap:12px"><div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">🔥</div><div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:#fff;margin-bottom:2px">Streak detection</div><div style="font-size:13px;color:rgba(255,255,255,.55)">On a winning streak? Kai notices and increases the challenge. Struggling? He slows down and re-explains.</div></div></div>
+          <div style="display:flex;align-items:flex-start;gap:12px"><div style="width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0">💬</div><div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:#fff;margin-bottom:2px">Adaptive narration</div><div style="font-size:13px;color:rgba(255,255,255,.55)">Every explanation is read aloud and adjusted based on where you are in the course</div></div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px">
+          <div style="font-size:10px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Live AI Feedback Example</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="background:rgba(255,255,255,.08);border-radius:10px 10px 10px 2px;padding:10px 13px;font-size:13px;color:rgba(255,255,255,.75)">I see you got Past Perfect wrong twice. Let me show the timeline again — HAD always goes to the <b style="color:#FF7A5C">earlier</b> event.</div>
+            <div style="background:rgba(255,87,51,.15);border-radius:10px 10px 2px 10px;padding:10px 13px;font-size:13px;color:rgba(255,255,255,.75);text-align:right">Why does "had" come first?</div>
+            <div style="background:rgba(255,255,255,.08);border-radius:10px 10px 10px 2px;padding:10px 13px;font-size:13px;color:rgba(255,255,255,.75)">Because Past Perfect = V2 of HAVE. V2 of have is HAD. It marks the action that happened <b style="color:#FF7A5C">before</b> another past action. Draw a timeline!</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;text-align:center"><div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:#FF7A5C">Real-time</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px">Progress adaption</div></div>
+          <div style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:16px;text-align:center"><div style="font-family:'Nunito',sans-serif;font-weight:900;font-size:28px;color:#FF7A5C">Claude</div><div style="font-size:11px;color:rgba(255,255,255,.45);margin-top:2px">AI powered agent</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="levels-section">
+    <div class="ls-inner">
+      <p class="sec-ey">Choose your level</p>
+      <h2 class="sec-h">Same formulas.<br>Your vocabulary.</h2>
+      <p class="sec-s">The 8 formulas never change. Your grade sets the vocabulary difficulty of the sentences you practice with.</p>
+      <div class="level-cards">
+        <div class="lc" onclick="document.getElementById('sname').focus();window.scrollTo({top:0,behavior:'smooth'})">
+          <div class="lc-bar" style="background:var(--teal)"></div>
+          <div class="lc-badge" style="background:var(--teall);color:var(--teal)">⏱ ~20 min</div>
+          <div class="lc-g" style="color:var(--teal)">Grades 1–4</div>
+          <div class="lc-d">All 8 formulas · All 16 tenses</div>
+          <div class="lc-vocab">Vocabulary: family, animals, school, colours, daily life</div>
+          <div class="lc-tags"><span class="ltag tg">Simple sentences</span><span class="ltag tg">Basic words</span></div>
+        </div>
+        <div class="lc" onclick="document.getElementById('sname').focus();window.scrollTo({top:0,behavior:'smooth'})">
+          <div class="lc-bar" style="background:var(--indigo)"></div>
+          <div class="lc-badge" style="background:var(--indigol);color:var(--indigo)">⏱ ~40 min</div>
+          <div class="lc-g" style="color:var(--indigo)">Grades 6–9</div>
+          <div class="lc-d">All 8 formulas · All 16 tenses</div>
+          <div class="lc-vocab">Vocabulary: travel, hobbies, news, environment, technology</div>
+          <div class="lc-tags"><span class="ltag tm">Intermediate</span><span class="ltag tm">Compound sentences</span></div>
+        </div>
+        <div class="lc" onclick="document.getElementById('sname').focus();window.scrollTo({top:0,behavior:'smooth'})">
+          <div class="lc-bar" style="background:var(--coral)"></div>
+          <div class="lc-badge" style="background:var(--corall);color:var(--coral)">⏱ ~60 min</div>
+          <div class="lc-g" style="color:var(--coral)">Grades 10–11</div>
+          <div class="lc-d">All 8 formulas · All 16 tenses</div>
+          <div class="lc-vocab">Vocabulary: science, literature, global issues, academia</div>
+          <div class="lc-tags"><span class="ltag ta">Advanced</span><span class="ltag ta">Academic language</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="author-bar">
+    <div><div class="ab-lbl">Authorial Programme</div><div class="ab-name">Kulybekova Axaule</div><div class="ab-school">English Teacher · School №17 named after G. Muratbayev</div></div>
+    <button class="ab-btn" onclick="window.scrollTo({top:0,behavior:'smooth'});document.getElementById('sname').focus()">Start the course →</button>
+  </div>
+</div>
+
+<!-- ═══ GRADE ═══ -->
+<div class="scr" id="sc-grade">
+  <div class="grade-scr">
+    <div class="grade-inner">
+      <div style="text-align:center;margin-bottom:8px;font-size:13px;color:var(--ink3)">Welcome, <strong id="nhi" style="color:var(--coral)"></strong>!</div>
+      <h2 class="grade-h">Choose your grade</h2>
+      <p class="grade-s">The 8 formulas are identical for every grade.<br>Only the practice sentences change in vocabulary difficulty.</p>
+      <div class="grade-cards">
+        <div class="gc" onclick="pickGrade('1-4')">
+          <div class="gc-bar" style="background:var(--teal)"></div>
+          <div class="gc-badge">⏱ ~20 min</div>
+          <div class="gc-g" style="color:var(--teal)">Grades 1–4</div>
+          <div class="gc-d">All 8 formulas · All 16 tenses</div>
+          <div class="gc-vocab">family, animals, school, colours</div>
+          <div class="gc-tags"><span class="gtag tg">Simple vocabulary</span><span class="gtag tg">Short sentences</span></div>
+        </div>
+        <div class="gc" onclick="pickGrade('6-9')">
+          <div class="gc-bar" style="background:var(--indigo)"></div>
+          <div class="gc-badge">⏱ ~40 min</div>
+          <div class="gc-g" style="color:var(--indigo)">Grades 6–9</div>
+          <div class="gc-d">All 8 formulas · All 16 tenses</div>
+          <div class="gc-vocab">travel, hobbies, news, environment</div>
+          <div class="gc-tags"><span class="gtag tm">Intermediate vocabulary</span></div>
+        </div>
+        <div class="gc" onclick="pickGrade('10-11')">
+          <div class="gc-bar" style="background:var(--coral)"></div>
+          <div class="gc-badge">⏱ ~60 min</div>
+          <div class="gc-g" style="color:var(--coral)">Grades 10–11</div>
+          <div class="gc-d">All 8 formulas · All 16 tenses</div>
+          <div class="gc-vocab">science, literature, global issues</div>
+          <div class="gc-tags"><span class="gtag ta">Advanced vocabulary</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ VOICE CHOICE ═══ -->
+<div class="scr" id="sc-voice">
+  <div class="voice-scr">
+    <div class="voice-inner">
+      <div style="text-align:center;margin-bottom:8px;font-size:13px;color:var(--ink3)">Almost ready, <strong id="vhi" style="color:var(--coral)"></strong>!</div>
+      <h2 class="grade-h">Kai's voice</h2>
+      <p class="grade-s">Choose whether Kai reads explanations aloud.<br>You can switch anytime using the dictation button in the course.</p>
+      <div class="voice-cards">
+        <div class="vc" onclick="pickDictation(true)">
+          <div class="vc-icon">🔊</div>
+          <div class="vc-title" style="color:var(--coral)">With Kai Dictation</div>
+          <div class="vc-desc">Kai reads every lesson, question, and hint aloud. Great for listening practice.</div>
+          <div class="vc-note">Recommended for beginners</div>
+        </div>
+        <div class="vc" onclick="pickDictation(false)">
+          <div class="vc-icon">🔇</div>
+          <div class="vc-title" style="color:var(--indigo)">Silent Mode</div>
+          <div class="vc-desc">No voice narration — read everything on screen at your own pace.</div>
+          <div class="vc-note">Best for quiet classrooms</div>
+        </div>
+      </div>
+      <button class="voice-back" onclick="goTo('sc-grade')">← Back to grade</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FORMULA MAP ═══ -->
+<div class="scr" id="sc-fmap">
+  <div class="fmap-scr">
+    <div class="fmap-hdr">
+      <div><div class="fmap-title">The Formula Map — All 16 English Tenses</div><div class="fmap-sub">TIME (row) × ASPECT (column) = any tense · Click any cell to jump there</div></div>
+      <button class="audio-toggle audio-on" onclick="toggleAudio()" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff">🔊 Dictation ON</button>
+      <button onclick="goTo('sc-voice')" style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.6);padding:7px 15px;border-radius:8px;cursor:pointer;font-size:12px;font-family:'Nunito',sans-serif;font-weight:700">← Voice</button>
+    </div>
+    <div class="fmap-body">
+      <div class="fmap-intro">
+        <span class="fox-wrap" data-fox-size="90"><dotlottie-wc src="https://lottie.host/7039c997-0baf-456c-83bd-cc0320155d5b/lfzDT5Nqn2.lottie" autoplay loop></dotlottie-wc></span>
+        <div class="fi-text"><h3>Every tense is TIME + ASPECT</h3><p>Pick a <b>time</b> (Present / Past / Future) and an <b>aspect</b> (Simple / Continuous / Perfect / Perfect Continuous). Combine them and the formula assembles itself. Click any tense to see it animated.</p></div>
+      </div>
+      <table class="fmap-table" id="fmap-tbl">
+        <thead>
+          <tr><th></th><th style="color:rgba(15,144,112,.9)">SIMPLE</th><th style="color:rgba(74,64,224,.9)">CONTINUOUS</th><th style="color:rgba(200,130,10,.9)">PERFECT</th><th style="color:rgba(217,48,96,.9)">PERFECT CONTINUOUS</th></tr>
+        </thead>
+        <tbody id="fmap-body"></tbody>
+      </table>
+    </div>
+    <div class="fmap-nav">
+      <button class="gnbtn gn-bk" onclick="goTo('sc-voice')">← Voice</button>
+      <button class="gnbtn gn-nx" onclick="goUnit(0)">Start Unit 1: The Base Verb →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ GAME SCREEN (lessons) ═══ -->
+<div class="scr" id="sc-game">
+  <div class="game-scr">
+    <div class="game-top">
+      <div class="gt-brand">Tense<em>Wise</em></div>
+      <div class="gt-prog-wrap"><div class="gt-prog" id="gt-prog"></div></div>
+      <div class="gt-step" id="gt-step"></div>
+      <div id="ai-progress-badge" style="display:none;align-items:center;gap:5px;padding:5px 12px;background:var(--indigol);color:var(--indigo);border-radius:20px;font-size:11.5px;font-weight:700;border:1px solid rgba(74,64,224,.2);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis"></div>
+      <button class="gt-map" onclick="goTo('sc-fmap')">Formula Map</button>
+      <button class="audio-toggle audio-on" onclick="toggleAudio()">🔊 Dictation ON</button>
+      <button class="gt-skip" onclick="skipToExam()">Skip to Exam</button>
+    </div>
+    <div class="kai-bar">
+      <div class="kb-lottie">
+        <span class="fox-wrap" data-fox-size="160"><dotlottie-wc src="https://lottie.host/7039c997-0baf-456c-83bd-cc0320155d5b/lfzDT5Nqn2.lottie" autoplay loop></dotlottie-wc></span>
+      </div>
+      <div class="kb-speech">
+        <div class="kb-unit" id="kb-unit"></div>
+        <div class="kb-title" id="kb-title"></div>
+        <div class="kb-msg" id="kb-msg"></div>
+      </div>
+    </div>
+    <div class="game-body">
+      <div class="gb-left" id="gb-left"></div>
+      <div class="gb-right" id="gb-right"></div>
+    </div>
+    <div class="game-nav">
+      <button class="gnbtn gn-bk" id="g-bk" onclick="stepBack()">← Back</button>
+      <button class="gnbtn gn-skip" onclick="skipToExam()">Skip to Exam</button>
+      <button class="gnbtn gn-nx" id="g-nx" onclick="stepNext()">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PRACTICE ═══ -->
+<div class="scr" id="sc-prac">
+  <div class="prac-scr">
+    <div class="game-top">
+      <div class="gt-brand">Tense<em>Wise</em></div>
+      <div class="gt-prog-wrap"><div class="gt-prog" id="pp-prog"></div></div>
+      <div class="gt-step">Practice</div>
+    </div>
+    <div class="prac-kai">
+      <span class="fox-wrap" data-fox-size="90"><dotlottie-wc src="https://lottie.host/7039c997-0baf-456c-83bd-cc0320155d5b/lfzDT5Nqn2.lottie" autoplay loop></dotlottie-wc></span>
+      <div class="pk-msg" id="pk-msg">Let's practice!</div>
+    </div>
+    <div class="prac-bar">
+      <div><div class="pb-score" id="p-score">0</div><div class="pb-label">pts</div></div>
+      <div style="flex:1;margin-left:10px">
+        <div class="pb-prog-wrap"><div class="pb-prog" id="p-prog"></div></div>
+        <div style="font-size:10.5px;color:var(--ink3);margin-top:2px" id="p-qlbl">Q1</div>
+      </div>
+      <button class="audio-toggle audio-on" onclick="toggleAudio()" style="margin-left:auto">🔊 Dictation ON</button>
+      <button class="pb-skip" onclick="skipToExam()">Skip to Exam →</button>
+    </div>
+    <div class="prac-body"><div id="p-body" style="width:100%;max-width:700px"></div></div>
+  </div>
+</div>
+
+<!-- ═══ EXAM ═══ -->
+<div class="scr" id="sc-exam">
+  <div class="prac-scr">
+    <div class="game-top">
+      <div class="gt-brand">Tense<em>Wise</em></div>
+      <div class="gt-prog-wrap"><div class="gt-prog" id="ep-prog"></div></div>
+      <div class="gt-step" id="e-step">Exam Q1/10</div>
+    </div>
+    <div class="prac-kai">
+      <span class="fox-wrap" data-fox-size="90"><dotlottie-wc src="https://lottie.host/7039c997-0baf-456c-83bd-cc0320155d5b/lfzDT5Nqn2.lottie" autoplay loop></dotlottie-wc></span>
+      <div class="pk-msg" id="e-msg">Final exam — use your formula knowledge!</div>
+    </div>
+    <div class="prac-body"><div id="e-body" style="width:100%;max-width:700px"></div></div>
+  </div>
+</div>
+
+<!-- ═══ CERTIFICATE ═══ -->
+<div class="scr" id="sc-cert">
+  <div class="cert-outer">
+    <div class="cert-box">
+      <div class="ccr tl"></div><div class="ccr tr"></div><div class="ccr bl"></div><div class="ccr br"></div>
+      <div class="clo">Tense<em>Wise</em></div>
+      <div class="csc">An authorial programme by <strong style="color:var(--ink)">Kulybekova Axaule</strong><br>School №17 named after G. Muratbayev</div>
+      <div class="cdiv"></div>
+      <div class="cey">Certificate of Completion</div>
+      <div class="cht">This certifies that</div>
+      <div class="cnw"><span class="cname" id="cn"></span></div>
+      <div class="cbody">has successfully completed the <strong>TenseWise English Grammar Programme</strong><br>for <span class="cgb" id="cg"></span> level, mastering all 16 English tenses through the 8-formula system.</div>
+      <div class="cst"><div><div class="csv-n" id="c-score">–</div><div class="csv-l">Score</div></div><div><div class="csv-n" id="c-pct">–</div><div class="csv-l">Percentage</div></div><div><div class="csv-n" id="c-grade">–</div><div class="csv-l">Grade</div></div></div>
+      <div class="cdiv2"></div>
+      <div class="cft">
+        <div class="cau"><strong>Kulybekova Axaule</strong>Programme Author<br>School №17 named after<br>G. Muratbayev</div>
+        <div class="cseal">TENSE<br>WISE</div>
+        <div class="cdt"><strong id="c-date"></strong>Date of Completion</div>
+      </div>
+    </div>
+    <button class="pbtn nopr" onclick="printCert()">⬇ Print Certificate</button>
+    <button class="bkbtn nopr" onclick="goTo('sc-land');reset()">← Start Over</button>
+  </div>
+</div>
+
+<!-- KAI FLOAT -->
+<div class="kai-float" id="kai-float">
+  <div class="kai-panel" id="kai-panel">
+    <div class="kph">
+      <span class="fox-wrap" data-fox-size="60"><dotlottie-wc src="https://lottie.host/7039c997-0baf-456c-83bd-cc0320155d5b/lfzDT5Nqn2.lottie" autoplay loop></dotlottie-wc></span>
+      <span class="kph-title">Ask Kai</span>
+      <button class="kph-close" onclick="toggleKai()">✕</button>
+    </div>
+    <div id="ai-stats-panel" style="padding:9px 12px;background:var(--indigol);border-bottom:1px solid var(--bd);font-size:11px;color:var(--indigo);font-weight:600;display:none"></div>
+    <div class="kpf" id="kfeed"></div>
+    <div class="kpc"><input class="kp-inp" id="kinp" placeholder="Ask anything…"><button class="kp-go" onclick="askKai()">→</button></div>
+  </div>
+  <div class="kai-fab-wrap">
+    <button class="kai-fab" onclick="toggleKai()">
+      <span class="fox-wrap" data-fox-size="72"><dotlottie-wc src="https://lottie.host/7039c997-0baf-456c-83bd-cc0320155d5b/lfzDT5Nqn2.lottie" autoplay loop></dotlottie-wc></span>
+    </button>
+    <div class="kai-badge" id="kai-badge">!</div>
+  </div>
+</div>
+</div><!-- /app -->
+<script>
+// ══════ STATE ══════
+const STORAGE_KEY='tensewise_v14';
+const S={name:'',grade:'',step:0,pi:0,ps:0,ei:0,es:0,ans:false,lastScreen:'sc-land'};
+// AI Progress tracking
+const AI={
+  stepHistory:[],      // which steps visited
+  wrongAnswers:[],     // {step,question,wrong,correct}
+  correctStreak:0,     // current correct streak
+  totalCorrect:0,
+  totalAnswered:0,
+  weakTenses:[],       // tenses where errors occurred
+  strongTenses:[],     // tenses answered correctly
+  timePerStep:{},      // ms spent per step
+  _stepStart:0,
+};
+function saveProgress(){
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({
+      S:{name:S.name,grade:S.grade,step:S.step,pi:S.pi,ps:S.ps,ei:S.ei,es:S.es,lastScreen:S.lastScreen,audioOn:audioOn},
+      AI:{stepHistory:AI.stepHistory,wrongAnswers:AI.wrongAnswers,correctStreak:AI.correctStreak,totalCorrect:AI.totalCorrect,totalAnswered:AI.totalAnswered,weakTenses:AI.weakTenses,strongTenses:AI.strongTenses,timePerStep:AI.timePerStep},
+    }));
+  }catch(e){}
+}
+function loadProgress(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return null;
+    return JSON.parse(raw);
+  }catch(e){return null;}
+}
+function restoreSavedSession(){
+  const data=loadProgress();
+  if(!data?.S?.name)return;
+  Object.assign(S,data.S);
+  if(data.AI)Object.assign(AI,{...data.AI,_stepStart:0});
+  const sn=document.getElementById('sname');
+  if(sn)sn.value=S.name;
+  if(typeof S.audioOn==='boolean'){audioOn=S.audioOn;syncAudioToggles();}
+  if(S.grade){
+    const bar=document.getElementById('continue-bar');
+    const cn=document.getElementById('continue-name');
+    if(bar&&cn){cn.textContent=S.name;bar.classList.add('show');}
+  }
+}
+function continueSession(){
+  if(!S.name||!S.grade)return;
+  buildFmap();
+  document.getElementById('nhi').textContent=S.name;
+  const screen=S.lastScreen||'sc-fmap';
+  if(screen==='sc-game'){goTo('sc-game');renderStep();}
+  else if(screen==='sc-prac'){goTo('sc-prac');renderPrac();}
+  else if(screen==='sc-exam'){goTo('sc-exam');renderExam();}
+  else if(screen==='sc-voice'){document.getElementById('vhi').textContent=S.name;goTo('sc-voice');}
+  else if(screen==='sc-cert'){goTo('sc-cert');}
+  else{goTo('sc-fmap');}
+}
+function normFill(s){return String(s).trim().toLowerCase().replace(/\s+/g,' ');}
+function fillMatches(user,correct){
+  const alts=Array.isArray(correct)?correct:[correct];
+  const u=normFill(user);
+  return alts.some(a=>{
+    const n=normFill(a);
+    if(u===n)return true;
+    const relaxed=n.replace(/\b(already|just|still|even)\b/g,'').replace(/\s+/g,' ').trim();
+    const uRelaxed=u.replace(/\b(already|just|still|even)\b/g,'').replace(/\s+/g,' ').trim();
+    return uRelaxed===relaxed;
+  });
+}
+function aiRecordStepStart(){AI._stepStart=Date.now();AI.stepHistory.push(S.step);}
+function aiRecordStepTime(){if(AI._stepStart){AI.timePerStep[S.step]=(AI.timePerStep[S.step]||0)+(Date.now()-AI._stepStart);AI._stepStart=0;}}
+function aiRecordAnswer(correct,tense){
+  AI.totalAnswered++;
+  if(correct){
+    AI.totalCorrect++;AI.correctStreak++;
+    if(tense&&!AI.strongTenses.includes(tense))AI.strongTenses.push(tense);
+  }else{
+    AI.correctStreak=0;
+    if(tense&&!AI.weakTenses.includes(tense))AI.weakTenses.push(tense);
+    AI.wrongAnswers.push({step:S.step,tense});
+  }
+  updateAIBadge();
+  saveProgress();
+}
+function aiAccuracy(){return AI.totalAnswered?Math.round(AI.totalCorrect/AI.totalAnswered*100):0;}
+function aiAdaptiveMsg(){
+  const acc=aiAccuracy();
+  const streak=AI.correctStreak;
+  const weak=AI.weakTenses;
+  if(AI.totalAnswered===0)return null;
+  if(streak>=3)return `🔥 ${streak} in a row! You're on fire — Kai has increased the difficulty.`;
+  if(acc>=90)return `🧠 Excellent! ${acc}% accuracy. You're mastering the formula system.`;
+  if(acc<50&&AI.totalAnswered>=4)return `💡 Kai noticed you're finding this tricky. Let's slow down and revisit the formula.`;
+  if(weak.length>0)return `📌 Kai is tracking your progress. Focus area: ${weak.slice(-2).join(', ')}.`;
+  return `📊 Progress: ${acc}% accuracy · ${AI.totalCorrect}/${AI.totalAnswered} correct.`;
+}
+function updateAIBadge(){
+  const msg=aiAdaptiveMsg();
+  const badge=document.getElementById('ai-progress-badge');
+  if(badge&&msg){badge.textContent=msg;badge.style.display='flex';}
+}
+let dragEl=null,ghost=null,tEl=null,tClone=null,kaiOpen=false,audioOn=true;
+
+// ══════ VOICE ENGINE — single narrator, no overlap, stops on navigation ══════
+let speechGen=0,speechQueue=[],speechTimers=[],cachedVoice=null,builderSpeakT=null;
+
+function cleanSpeechText(text){
+  return String(text||'').replace(/<[^>]+>/g,'').replace(/\*\*/g,'').replace(/\s+/g,' ').trim();
+}
+function splitSpeechChunks(text){
+  const clean=cleanSpeechText(text);
+  if(!clean)return[];
+  if(clean.length<=220)return[clean];
+  const parts=clean.match(/[^.!?]+[.!?]+/g);
+  if(!parts||parts.length<=1)return[clean];
+  return parts.map(s=>s.trim()).filter(Boolean);
+}
+function getSpeechVoice(){
+  if(cachedVoice)return cachedVoice;
+  if(!window.speechSynthesis)return null;
+  const voices=window.speechSynthesis.getVoices();
+  const preferred=['Samantha','Karen','Moira','Microsoft Libby Online (Natural) - English (United Kingdom)','Microsoft Libby','Google UK English Female','Microsoft Zira','Veena'];
+  for(const name of preferred){const v=voices.find(x=>x.name===name);if(v){cachedVoice=v;return v;}}
+  cachedVoice=voices.find(v=>v.lang.startsWith('en')&&/female|samantha|karen|libby|moira|zira/i.test(v.name))
+    ||voices.find(v=>v.lang==='en-GB')
+    ||voices.find(v=>v.lang.startsWith('en-'))
+    ||null;
+  return cachedVoice;
+}
+function stopSpeech(){
+  speechGen++;
+  speechQueue=[];
+  speechTimers.forEach(clearTimeout);
+  speechTimers=[];
+  if(builderSpeakT){clearTimeout(builderSpeakT);builderSpeakT=null;}
+  if(window.speechSynthesis)window.speechSynthesis.cancel();
+}
+function scheduleSpeech(fn,delay){
+  const gen=speechGen;
+  const id=setTimeout(()=>{
+    speechTimers=speechTimers.filter(t=>t!==id);
+    if(gen!==speechGen)return;
+    fn();
+  },delay);
+  speechTimers.push(id);
+  return id;
+}
+function speakNext(gen){
+  if(gen!==speechGen||!speechQueue.length)return;
+  if(!audioOn||!window.speechSynthesis)return;
+  const chunk=speechQueue.shift().trim();
+  if(!chunk){speakNext(gen);return;}
+  const u=new SpeechSynthesisUtterance(chunk);
+  u.rate=0.94;
+  u.pitch=1;
+  u.volume=1;
+  const voice=getSpeechVoice();
+  if(voice)u.voice=voice;
+  u.onend=()=>{
+    if(gen!==speechGen)return;
+    if(speechQueue.length)scheduleSpeech(()=>speakNext(gen),280);
+  };
+  u.onerror=()=>{
+    if(gen!==speechGen)return;
+    scheduleSpeech(()=>speakNext(gen),80);
+  };
+  window.speechSynthesis.speak(u);
+}
+function speak(text){
+  if(!audioOn||!window.speechSynthesis)return;
+  const chunks=splitSpeechChunks(text);
+  if(!chunks.length)return;
+  stopSpeech();
+  speechQueue=[...chunks];
+  const gen=speechGen;
+  scheduleSpeech(()=>speakNext(gen),60);
+}
+function speakDebounced(text,delay=450){
+  if(!audioOn)return;
+  if(builderSpeakT)clearTimeout(builderSpeakT);
+  builderSpeakT=setTimeout(()=>{builderSpeakT=null;speak(text);},delay);
+}
+function initFoxLotties(root){
+  (root||document).querySelectorAll('dotlottie-wc').forEach(el=>{
+    const wrap=el.closest('.fox-wrap');
+    const size=parseInt(wrap?.dataset?.foxSize||'300',10);
+    const px=size+'px';
+    const fix=()=>{
+      try{
+        el.style.cssText=`display:block;width:${px};height:${px};min-width:${px};min-height:${px};max-width:${px};max-height:${px};flex-shrink:0`;
+        if(wrap){
+          wrap.style.width=px;
+          wrap.style.height=px;
+          wrap.style.minWidth=px;
+          wrap.style.minHeight=px;
+          wrap.style.flexShrink='0';
+        }
+        const dl=el.dotLottie;
+        if(!dl)return;
+        if(dl.setLayout)dl.setLayout({fit:'contain',align:[0.5,0.5]});
+        const canvas=el.shadowRoot?.querySelector('canvas');
+        if(canvas){
+          canvas.style.width=px;
+          canvas.style.height=px;
+          canvas.style.display='block';
+        }
+        dl.resize?.();
+      }catch(e){}
+    };
+    el.addEventListener('ready',fix,{once:true});
+    el.addEventListener('load',fix,{once:true});
+    fix();
+    setTimeout(fix,200);
+    setTimeout(fix,800);
+  });
+}
+function primeSpeechVoices(){
+  if(!window.speechSynthesis)return;
+  getSpeechVoice();
+  window.speechSynthesis.getVoices();
+}
+window.speechSynthesis&&window.speechSynthesis.addEventListener('voiceschanged',()=>{cachedVoice=null;getSpeechVoice();});
+
+function syncAudioToggles(){
+  document.querySelectorAll('.audio-toggle').forEach(btn=>{
+    btn.classList.toggle('audio-on',audioOn);
+    btn.textContent=(audioOn?'🔊':'🔇')+(audioOn?' Dictation ON':' Dictation OFF');
+  });
+}
+function toggleAudio(){
+  audioOn=!audioOn;
+  if(!audioOn)stopSpeech();
+  syncAudioToggles();
+  saveProgress();
+}
+
+// ══════ FORMULA MAP DATA ══════
+const FMAP_ROWS=[
+  {time:'PRESENT',cells:[
+    {cls:'s',formula:'V1 / V1+s',ex:'she lives',idx:1},
+    {cls:'c',formula:'am/is/are + V-ing',ex:'she is living',idx:4},
+    {cls:'p',formula:'have/has + V3',ex:'she has lived',idx:5},
+    {cls:'pc',formula:'have/has been + V-ing',ex:'she has been living',idx:6},
+  ]},
+  {time:'PAST',cells:[
+    {cls:'s',formula:'V2',ex:'she lived',idx:2},
+    {cls:'c',formula:'was/were + V-ing',ex:'she was living',idx:4},
+    {cls:'p',formula:'had + V3',ex:'she had lived',idx:5},
+    {cls:'pc',formula:'had been + V-ing',ex:'she had been living',idx:6},
+  ]},
+  {time:'FUTURE',cells:[
+    {cls:'s',formula:'will + V1',ex:'she will live',idx:3},
+    {cls:'c',formula:'will be + V-ing',ex:'she will be living',idx:4},
+    {cls:'p',formula:'will have + V3',ex:'she will have lived',idx:5},
+    {cls:'pc',formula:'will have been + V-ing',ex:'she will have been living',idx:6},
+  ]},
+  {time:'PASSIVE',cells:[
+    {cls:'s',formula:'is/are + V3',ex:'it is seen',idx:7},
+    {cls:'c',formula:'is/are being + V3',ex:'it is being seen',idx:7},
+    {cls:'p',formula:'has/have been + V3',ex:'it has been seen',idx:7},
+    {cls:'pc',formula:'will be + V3',ex:'it will be seen',idx:7},
+  ]},
+];
+
+// ══════ LESSON STEPS ══════
+// Each step = one game screen
+// Chain: each tense shows how the base verb LIVE transforms step by step
+// Chain items: {label, verb, formula, cls, explanation}
+
+const STEPS=[
+// ── Unit 1: The Base Verb ──
+{unit:'Unit 1 · The Base Verb',title:'Four forms of every verb',
+ kaiSay:'Everything in English grammar comes from ONE verb and FOUR forms. Take the verb KNOW. From V1 to V2 to V3 to V-ing — these four forms are the building blocks of every English tense.',
+ type:'base-forms',
+ chain:[
+   {label:'V1 (base)',verb:'V1',cls:'pill-s',isFormula:true,say:'V1 is the base form — the dictionary form. Know.'},
+   {label:'V2 (past)',verb:'V2',cls:'pill-s',isFormula:true,say:'V2 is the past simple form. Know becomes knew. This is irregular.'},
+   {label:'V3 (past participle)',verb:'V3',cls:'pill-p',isFormula:true,say:'V3 is the past participle. Know becomes known. Used in Perfect tenses.'},
+   {label:'V4 / V-ing',verb:'V-ing',cls:'pill-c',isFormula:true,say:'V-ing is the present participle. Know becomes knowing. Used in Continuous tenses.'},
+   // transforms
+   {label:'V1 → know',verb:'know',cls:'pill-s',isFormula:false,say:'The base form: know. Used in Present Simple.',note:'Present Simple'},
+   {label:'V2 → knew',verb:'knew',cls:'pill-s',isFormula:false,say:'The past form: knew. Used in Past Simple.',note:'Past Simple',connNote:'past form'},
+   {label:'V3 → known',verb:'known',cls:'pill-p',isFormula:false,say:'The past participle: known. Used with have, has, had.',note:'Past Participle',connNote:'participle'},
+   {label:'V-ing → knowing',verb:'knowing',cls:'pill-c',isFormula:false,say:'The present participle: knowing. Used with be in Continuous tenses.',note:'Pres. Participle',connNote:'add -ing'},
+ ],
+ tl:null,drag:null,
+ examples:[{e:'She knows the answer. (V1)',n:'Present Simple — V1'},{e:'She knew the answer. (V2)',n:'Past Simple — V2'},{e:'She has known him. (V3)',n:'Perfect — V3'},{e:'She is knowing... (V-ing)',n:'Continuous — V-ing'}]},
+
+// ── Unit 2: TIME ──
+{unit:'Unit 2 · TIME',title:'Present: V1 — habit or fact',
+ kaiSay:'TIME tells us WHEN. Present time uses V1. The formula is simply V1. For he, she, it — add S. Nothing else changes. This is the simplest formula.',
+ type:'chain',
+ chain:[
+   {label:'TIME',verb:'V1',cls:'pill-s',isFormula:true,say:'Present time uses V1 — the base form.'},
+   {label:'ASPECT',verb:'(Simple = nothing)',cls:'pill-base',isFormula:true,say:'Simple aspect adds nothing extra to the formula.'},
+   {label:'Start: know',verb:'know',cls:'pill-base',isFormula:false,say:'Start with the base verb: know.',connNote:''},
+   {label:'Present Simple',verb:'knows',cls:'pill-s',isFormula:false,say:'Present Simple: know plus S for he, she, it. She knows the answer. Habit or fact.',note:'she/he/it → +s',connNote:'add -s for he/she/it'},
+ ],
+ tl:{t:'repeat',col:'#0F9070'},
+ drag:{s:['She','{V}','the answer','every time.'],vs:['knows','knew','is knowing','will know'],ans:'knows',ten:'Present Simple'},
+ examples:[{e:'She knows the answer.',n:'fact — Present Simple +s'},{e:'They know this city.',n:'knowledge — Present Simple no +s'}]},
+
+{unit:'Unit 2 · TIME',title:'Past: V2 — action finished',
+ kaiSay:'Past time uses V2, the past form of the verb. The action is completely finished. For KNOW, V2 is KNEW — an irregular verb. Signal words: yesterday, last week, ago.',
+ type:'chain',
+ chain:[
+   {label:'TIME',verb:'V2',cls:'pill-s',isFormula:true,say:'Past time uses V2 — the past form.'},
+   {label:'ASPECT',verb:'(Simple = nothing)',cls:'pill-base',isFormula:true,say:'Simple aspect — nothing extra.'},
+   {label:'Start: know',verb:'know',cls:'pill-base',isFormula:false,say:'Start with the base verb: know.',connNote:''},
+   {label:'Past Simple',verb:'knew',cls:'pill-s',isFormula:false,say:'Past Simple: know becomes knew — irregular. She knew the answer. Finished action.',note:'irregular V2',connNote:'shift to V2 (knew)'},
+ ],
+ tl:{t:'past-dot',col:'#4A40E0'},
+ drag:{s:['She','{V}','the answer','yesterday.'],vs:['knew','knows','is knowing','will know'],ans:'knew',ten:'Past Simple'},
+ examples:[{e:'She knew the answer yesterday.',n:'finished past action → Past Simple'},{e:'They knew the city well.',n:'past knowledge — completed'}]},
+
+{unit:'Unit 2 · TIME',title:'Future: will + V1 — not happened yet',
+ kaiSay:'Future time uses WILL plus V1. Will never changes — same for every person: I will, you will, she will. The verb after will stays in its base V1 form.',
+ type:'chain',
+ chain:[
+   {label:'TIME',verb:'will',cls:'pill-s',isFormula:true,say:'Future time adds will before the verb.'},
+   {label:'ASPECT',verb:'+ V1',cls:'pill-s',isFormula:true,say:'Simple aspect: just V1 after will.'},
+   {label:'Start: know',verb:'know',cls:'pill-base',isFormula:false,say:'Start with the base verb: know.',connNote:''},
+   {label:'Future Simple',verb:'will know',cls:'pill-s',isFormula:false,say:'Future Simple: will plus know. She will know the answer. Will never changes for any person.',note:'will + V1',connNote:'add will'},
+ ],
+ tl:{t:'future',col:'#C8820A'},
+ drag:{s:['She','{V}','the answer','tomorrow.'],vs:['will know','knew','knows','is knowing'],ans:'will know',ten:'Future Simple'},
+ examples:[{e:'She will know the answer tomorrow.',n:'future — will + V1'},{e:'I think they will know soon.',n:'prediction → Future Simple'}]},
+
+// ── Unit 3: ASPECT ──
+{unit:'Unit 3 · ASPECT',title:'Continuous: be + V-ing',
+ kaiSay:'ASPECT tells us HOW. Continuous aspect means the action is in progress — ongoing. The formula is: be plus V-ing. Watch KNOW become KNOWING. Now move it through time: is knowing, was knowing, will be knowing.',
+ type:'chain',
+ chain:[
+   {label:'ASPECT',verb:'be',cls:'pill-c',isFormula:true,say:'Continuous aspect uses be.'},
+   {label:'+',verb:'V-ing',cls:'pill-c',isFormula:true,say:'Plus V-ing — the present participle.'},
+   {label:'Start: know',verb:'know',cls:'pill-base',isFormula:false,say:'Start with the base verb: know.',connNote:''},
+   {label:'Make V-ing',verb:'knowing',cls:'pill-c',isFormula:false,say:'Make V-ing: knowing. Add -ing to the base verb.',note:'V-ing',connNote:'add -ing'},
+   {label:'Present Continuous',verb:'is knowing',cls:'pill-c',isFormula:false,say:'Present Continuous: is knowing. Be in present tense.',note:'Present → is/are',connNote:'add is/are (present be)'},
+   {label:'Past Continuous',verb:'was knowing',cls:'pill-c',isFormula:false,say:'Past Continuous: was knowing. Be shifts to past: was.',note:'Past → was/were',connNote:'shift be → was/were'},
+   {label:'Future Continuous',verb:'will be knowing',cls:'pill-c',isFormula:false,say:'Future Continuous: will be knowing. Add will before be.',note:'Future → will be',connNote:'add will'},
+ ],
+ tl:{t:'now-ongoing',col:'#4A40E0'},
+ drag:{s:['She','{V}','the answer','right now.'],vs:['is finding out','finds','found','will find'],ans:'is finding out',ten:'Present Continuous'},
+ examples:[{e:'She is learning the answer right now.',n:'ongoing now → Present Continuous'},{e:'She was studying when I called.',n:'ongoing in past → Past Continuous'}]},
+
+{unit:'Unit 3 · ASPECT',title:'Perfect: have + V3',
+ kaiSay:'Perfect aspect connects the past to the present. The formula is: have plus V3. Watch the verb KNOW. V3 of know is KNOWN. Then: have known. Now shift have through time to get Past Perfect and Future Perfect.',
+ type:'chain',
+ chain:[
+   {label:'ASPECT',verb:'have',cls:'pill-p',isFormula:true,say:'Perfect aspect uses have.'},
+   {label:'+',verb:'V3',cls:'pill-p',isFormula:true,say:'Plus V3 — the past participle.'},
+   {label:'Start: know',verb:'know',cls:'pill-base',isFormula:false,say:'Start with the base verb: know.',connNote:''},
+   {label:'Make V3',verb:'known',cls:'pill-p',isFormula:false,say:'Make V3 — the past participle. Know becomes known — irregular.',note:'V3 (past participle)',connNote:'V3 form (known)'},
+   {label:'Add have',verb:'have known',cls:'pill-p',isFormula:false,say:'Add have: have known. Present Perfect — the result matters now.',note:'Present Perfect',connNote:'add have'},
+   {label:'Past: had → known',verb:'had known',cls:'pill-p',isFormula:false,say:'Past Perfect: shift have to had. Had known. This happened before another past action.',note:'Past Perfect',connNote:'shift have → had (past)'},
+   {label:'Future: will have known',verb:'will have known',cls:'pill-p',isFormula:false,say:'Future Perfect: add will before have. Will have known. Completed before a future deadline.',note:'Future Perfect',connNote:'add will'},
+ ],
+ tl:{t:'past-to-now',col:'#C8820A'},
+ drag:{s:['She','{V}','him','for years.'],vs:['has known','knew','knows','had known'],ans:'has known',ten:'Present Perfect'},
+ examples:[{e:'She has known him for years.',n:'present result — Present Perfect'},{e:'She had known the answer before the exam.',n:'earlier past — Past Perfect'}]},
+
+{unit:'Unit 3 · ASPECT',title:'Perfect Continuous: have + been + V-ing',
+ kaiSay:'Perfect Continuous combines BOTH aspects — Perfect and Continuous together. Formula: have been plus V-ing. Think of it as: Perfect gives you have been (V3 of be), then Continuous gives you V-ing. Watch all three time versions.',
+ type:'chain',
+ chain:[
+   {label:'PERFECT',verb:'have',cls:'pill-p',isFormula:true,say:'Perfect part: have.'},
+   {label:'+',verb:'been',cls:'pill-p',isFormula:true,say:'Been — V3 of be. Perfect applied to the verb BE.'},
+   {label:'+',verb:'V-ing',cls:'pill-pc',isFormula:true,say:'Plus V-ing — the Continuous part.'},
+   {label:'Start: know',verb:'know',cls:'pill-base',isFormula:false,say:'Start with know.',connNote:''},
+   {label:'V-ing form',verb:'knowing',cls:'pill-c',isFormula:false,say:'Make V-ing: knowing.',note:'V-ing',connNote:'add -ing'},
+   {label:'Add have been',verb:'have been knowing',cls:'pill-pc',isFormula:false,say:'Present Perfect Continuous: have been knowing. Duration — still happening now.',note:'Pres. Perf. Cont.',connNote:'add have been'},
+   {label:'Past: had been knowing',verb:'had been knowing',cls:'pill-pc',isFormula:false,say:'Past Perfect Continuous: had been knowing. Shift have to had.',note:'Past Perf. Cont.',connNote:'shift have → had'},
+   {label:'Future version',verb:'will have been knowing',cls:'pill-pc',isFormula:false,say:'Future Perfect Continuous: will have been knowing. Add will.',note:'Future Perf. Cont.',connNote:'add will'},
+ ],
+ tl:{t:'past-to-now-ongoing',col:'#D93060'},
+ drag:{s:['She','{V}','about this','for years.'],vs:['has been thinking','has thought','thinks','thought'],ans:'has been thinking',ten:'Pres. Perf. Continuous'},
+ examples:[{e:'She has been studying since Monday.',n:'started past, still ongoing — for/since'},{e:'She had been studying for hours when the alarm rang.',n:'ongoing before past event'}]},
+
+{unit:'Unit 3 · ASPECT',title:'Passive: be + V3',
+ kaiSay:'Passive Voice shifts the focus. Instead of WHO does the action, we focus on WHAT happens. Formula: be plus V3. The tense of BE tells you when it happened. Watch how KNOW becomes KNOWN in passive through all times.',
+ type:'chain',
+ chain:[
+   {label:'PASSIVE',verb:'be',cls:'pill-pas',isFormula:true,say:'Passive uses be.'},
+   {label:'+',verb:'V3',cls:'pill-p',isFormula:true,say:'Plus V3 — the past participle. The verb form never changes, only be changes.'},
+   {label:'Start: know',verb:'know',cls:'pill-base',isFormula:false,say:'Active: She knows the answer.',connNote:''},
+   {label:'V3: known',verb:'known',cls:'pill-p',isFormula:false,say:'V3 of know is known. This is fixed — it never changes in passive.',note:'V3 always stays',connNote:'make V3'},
+   {label:'Present Passive',verb:'is known',cls:'pill-pas',isFormula:false,say:'Present Passive: is known. The answer is known by everyone.',note:'Present → is/are',connNote:'add is/are'},
+   {label:'Past Passive',verb:'was known',cls:'pill-pas',isFormula:false,say:'Past Passive: was known. Shift be to past: was.',note:'Past → was/were',connNote:'shift → was/were'},
+   {label:'Future Passive',verb:'will be known',cls:'pill-pas',isFormula:false,say:'Future Passive: will be known. Add will before be.',note:'Future → will be',connNote:'add will'},
+   {label:'Perfect Passive',verb:'has been known',cls:'pill-pas',isFormula:false,say:'Perfect Passive: has been known. Add have been before V3.',note:'Pres. Perf. Passive',connNote:'add has been'},
+ ],
+ tl:{t:'passive',col:'#C8820A'},
+ drag:{s:['The answer','{V}','by everyone.'],vs:['is known','knows','knew','was known'],ans:'is known',ten:'Passive'},
+ examples:[{e:'The answer is known by everyone.',n:'Present Passive — focus on the answer'},{e:'The city was built in the 18th century.',n:'Past Passive — we do not say who built it'}]},
+
+// ── Unit 4: Builder ──
+{unit:'Unit 4 · The Builder',title:'Build any tense: TIME + ASPECT',
+ kaiSay:'Now you are in control. Choose a TIME and an ASPECT. The formula assembles automatically. Watch the verb KNOW transform. This is how you build all 16 English tenses from 8 formulas.',
+ type:'builder',chain:[],tl:null,drag:null,examples:[]},
+
+// ── Unit 5: Backwards ──
+{unit:'Unit 5 · Backwards Reading',title:'Decompose: find the formula in a verb',
+ kaiSay:'The final skill: reading backwards. You see a verb in a sentence and you work backwards to find which TIME and ASPECT were used. This is Kulybekova Axaule reverse-engineering method.',
+ type:'backwards',chain:[],tl:null,drag:null,examples:[]},
+];
+
+// ══════ VOCABULARY PER GRADE ══════
+const VOCAB={
+'1-4':{
+  drag:[
+    // overrides for drag sentences per step index (matching STEPS array)
+    null,
+    {s:['The cat','{V}','every day.'],vs:['sleeps','sleeping','slept','will sleep'],ans:'sleeps'},
+    {s:['He','{V}','home','yesterday.'],vs:['went','goes','is going','will go'],ans:'went'},
+    {s:['She','{V}','here','next year.'],vs:['will live','lives','lived','is living'],ans:'will live'},
+    {s:['The dog','{V}','outside.'],vs:['is running','runs','ran','will run'],ans:'is running'},
+    {s:['I','{V}','here','for two years.'],vs:['have lived','lived','live','am living'],ans:'have lived'},
+    {s:['She','{V}','here','for a year.'],vs:['has been living','has lived','is living','lived'],ans:'has been living'},
+    {s:['This house','{V}','by my family.'],vs:['is lived in','was lived in','has been lived in','will be lived in'],ans:'is lived in'},
+    null,null,
+  ],
+  prac:[
+    {t:'mc',q:'Present Simple (she):',opts:['She go.','She goes.','She going.','She will go.'],ans:1,ten:'Present Simple'},
+    {t:'fill',q:'Past Simple:',s:'Yesterday he ___ (go) to the park.',ans:'went',ten:'Past Simple'},
+    {t:'mc',q:'Present Continuous:',opts:['She reads.','She read.','She is reading.','She will read.'],ans:2,ten:'Present Continuous'},
+    {t:'fill',q:'Present Perfect:',s:'I ___ (live) here for five years.',ans:'have lived',ten:'Present Perfect'},
+    {t:'mc',q:'Past Continuous:',opts:['She slept.','She was sleeping.','She sleeps.','She has slept.'],ans:1,ten:'Past Continuous'},
+    {t:'fill',q:'Future Simple:',s:'It ___ (rain) tomorrow.',ans:'will rain',ten:'Future Simple'},
+    {t:'mc',q:'Past Passive:',opts:['The cake baked.','The cake was baked.','The cake bakes.','The cake is baking.'],ans:1,ten:'Passive'},
+    {t:'fill',q:'Pres. Perfect Continuous:',s:'She ___ (sleep) for an hour.',ans:'has been sleeping',ten:'Pres. Perf. Continuous'},
+  ],
+  exam:[
+    {t:'mc',q:'Present Simple of "go" (she):',opts:['go','gos','goes','going'],ans:2},
+    {t:'mc',q:'Past Simple of "eat":',opts:['eated','ate','eats','eating'],ans:1},
+    {t:'mc',q:'Present Continuous — right now:',opts:['She reads.','She read.','She is reading.','She will read.'],ans:2},
+    {t:'fill',q:'Past Continuous:',s:'At 9pm he ___ (sleep).',ans:'was sleeping'},
+    {t:'mc',q:'Which signals Present Perfect?',opts:['yesterday','last week','already','two days ago'],ans:2},
+    {t:'fill',q:'Future Simple:',s:'She ___ (come) tomorrow.',ans:'will come'},
+    {t:'mc',q:'Past Passive — correct?',opts:['They made the cake.','The cake was made.','The cake is made.','The cake makes.'],ans:1},
+    {t:'fill',q:'Present Perfect:',s:'I ___ (finish) my book.',ans:'have finished'},
+    {t:'mc',q:'Past Perfect:',opts:['She left.','She had left before I arrived.','She was leaving.','She has left.'],ans:1},
+    {t:'fill',q:'Pres. Perf. Continuous:',s:'She ___ (read) for two hours.',ans:'has been reading'},
+  ]
+},
+'6-9':{
+  drag:[
+    null,
+    {s:['She','always','{V}','coffee.'],vs:['drinks','drinking','drank','will drink'],ans:'drinks'},
+    {s:['He','{V}','the museum','last Saturday.'],vs:['visited','visits','is visiting','will visit'],ans:'visited'},
+    {s:['She','{V}','to Almaty','next week.'],vs:['will travel','travels','travelled','is travelling'],ans:'will travel'},
+    {s:['They','{V}','a report','right now.'],vs:['are writing','write','wrote','will write'],ans:'are writing'},
+    {s:['I','{V}','the article','already.'],vs:['have finished','finish','finishing','finishes'],ans:'have finished'},
+    {s:['They','{V}','on this','since Monday.'],vs:['have been working','work','worked','are working'],ans:'have been working'},
+    {s:['The report','{V}','last Friday.'],vs:['was submitted','submitted','submits','is submitted'],ans:'was submitted'},
+    null,null,
+  ],
+  prac:[
+    {t:'mc',q:'She ___ (study) right now.',opts:['studies','is studying','studied','will study'],ans:1,ten:'Present Continuous'},
+    {t:'fill',q:'Past Simple:',s:'They ___ (visit) the museum last week.',ans:'visited',ten:'Past Simple'},
+    {t:'mc',q:'Present Perfect signal word:',opts:['yesterday','last week','already','two days ago'],ans:2,ten:'Present Perfect'},
+    {t:'fill',q:'Past Continuous:',s:'At 9pm she ___ (study).',ans:'was studying',ten:'Past Continuous'},
+    {t:'mc',q:'Future Simple — promise:',opts:['I go.','I am going.','I will help.','I went.'],ans:2,ten:'Future Simple'},
+    {t:'fill',q:'Past Perfect:',s:'She ___ (already/leave) when I arrived.',ans:'had already left',ten:'Past Perfect'},
+    {t:'mc',q:'Passive — Present:',opts:['They use the road.','The road is used.','The road was used.','The road uses.'],ans:1,ten:'Passive'},
+    {t:'fill',q:'Pres. Perf. Continuous:',s:'They ___ (work) on this since 8am.',ans:'have been working',ten:'Pres. Perf. Continuous'},
+  ],
+  exam:[
+    {t:'mc',q:'She ___ (work) right now.',opts:['work','works','is working','worked'],ans:2},
+    {t:'mc',q:'They ___ (arrive) yesterday.',opts:['arrive','are arriving','have arrived','arrived'],ans:3},
+    {t:'fill',q:'Present Perfect:',s:'I ___ (just/finish) my homework.',ans:'have just finished'},
+    {t:'mc',q:'At 7pm he ___ (have) dinner.',opts:['has','had','was having','is having'],ans:2},
+    {t:'mc',q:'Future Simple:',opts:['I go.','I am going.','I will help.','I helped.'],ans:2},
+    {t:'fill',q:'Past Perfect:',s:'She ___ (already/leave) when I arrived.',ans:'had already left'},
+    {t:'mc',q:'Present Passive:',opts:['The road uses.','The road is used.','The road was used.','The road using.'],ans:1},
+    {t:'fill',q:'Past Continuous:',s:'We ___ (play) when it started raining.',ans:'were playing'},
+    {t:'mc',q:'Pres. Perf. Continuous signal:',opts:['yesterday','for two hours','last week','never before'],ans:1},
+    {t:'fill',q:'Future Continuous:',s:'At noon tomorrow I ___ (drive) home.',ans:'will be driving'},
+  ]
+},
+'10-11':{
+  drag:[
+    null,
+    {s:['The committee','{V}','policy','every quarter.'],vs:['reviews','is reviewing','reviewed','will review'],ans:'reviews'},
+    {s:['The government','{V}','the policy','prior to the summit.'],vs:['implemented','implements','is implementing','will implement'],ans:'implemented'},
+    {s:['The panel','{V}','recommendations','next month.'],vs:['will issue','issues','issued','is issuing'],ans:'will issue'},
+    {s:['Scientists','{V}','a new theory','at this moment.'],vs:['are developing','develop','developed','will develop'],ans:'are developing'},
+    {s:['The team','has','already','{V}','the framework.'],vs:['published','publish','publishing','publishes'],ans:'published'},
+    {s:['Researchers','{V}','this','for a decade.'],vs:['have been testing','test','tested','are testing'],ans:'have been testing'},
+    {s:['The report','{V}','before the summit.'],vs:['was finalised','finalises','is finalised','has finalised'],ans:'was finalised'},
+    null,null,
+  ],
+  prac:[
+    {t:'mc',q:'She ___ for hours when he called.',opts:['waited','was waiting','had been waiting','has waited'],ans:2,ten:'Past Perf. Continuous'},
+    {t:'fill',q:'Past Passive:',s:'The report ___ (finalise) last week.',ans:'was finalised',ten:'Passive'},
+    {t:'mc',q:'Future Perfect:',opts:['She will finish by Monday.','She will have finished by Monday.','She has finished.','She finished.'],ans:1,ten:'Future Perfect'},
+    {t:'fill',q:'Pres. Perf. Continuous:',s:'They ___ (develop) the framework since January.',ans:'have been developing',ten:'Pres. Perf. Continuous'},
+    {t:'mc',q:'Present Perfect Passive:',opts:['The data verified.','The data has been verified.','The data was verified.','The data is verifying.'],ans:1,ten:'Passive'},
+    {t:'fill',q:'Past Perfect:',s:'The team ___ (already/submit) before the deadline.',ans:'had already submitted',ten:'Past Perfect'},
+    {t:'mc',q:'Future Continuous:',opts:['I fly tomorrow.','I am flying now.','I will be presenting at noon.','I have flown.'],ans:2,ten:'Future Continuous'},
+    {t:'fill',q:'Future Perf. Continuous:',s:'By 2030, she ___ (research) this for a decade.',ans:'will have been researching',ten:'Future Perf. Continuous'},
+  ],
+  exam:[
+    {t:'mc',q:'She ___ for three hours when he finally called.',opts:['waited','was waiting','had been waiting','has waited'],ans:2},
+    {t:'fill',q:'Past Passive:',s:'The bridge ___ (open) last year.',ans:'was opened'},
+    {t:'mc',q:'By next year, she ___ her degree.',opts:['finishes','will finish','will have finished','has finished'],ans:2},
+    {t:'fill',q:'Past Perfect:',s:'He ___ (already/eat) when we arrived.',ans:'had already eaten'},
+    {t:'mc',q:'Future Continuous:',opts:['I fly tomorrow.','I am flying now.','I will be flying at noon.','I have flown.'],ans:2},
+    {t:'fill',q:'Present Perfect Passive:',s:'The data ___ (verify) by the team.',ans:'has been verified'},
+    {t:'mc',q:'Pres. Perf. Continuous signal:',opts:['yesterday','for two hours','last week','never before'],ans:1},
+    {t:'fill',q:'Future Perfect:',s:'By 10pm they ___ (finish) the project.',ans:'will have finished'},
+    {t:'fill',q:'Future Passive:',s:'The results ___ (publish) next month.',ans:'will be published'},
+    {t:'fill',q:'Future Perf. Continuous:',s:'By June she ___ (study) here for five years.',ans:'will have been studying'},
+  ]
+},
+};
+
+// Backwards reading exercises (Unit 5)
+const BACKWARDS=[
+  {sentence:'She had been living there for years.',target:'had been living',time:'PAST',aspect:'Perfect Continuous',formula:'had been + V-ing'},
+  {sentence:'The report will have been submitted by noon.',target:'will have been submitted',time:'FUTURE',aspect:'Perfect Continuous Passive',formula:'will have been + V3'},
+  {sentence:'They were studying when the alarm rang.',target:'were studying',time:'PAST',aspect:'Continuous',formula:'was/were + V-ing'},
+  {sentence:'The project has been completed.',target:'has been completed',time:'PRESENT',aspect:'Perfect Passive',formula:'have/has been + V3'},
+];
+let backIdx=0;
+
+// Builder state
+const TIMES=['Present','Past','Future'];
+const ASPECTS=['Simple','Continuous','Perfect','Perfect Continuous'];
+const BUILDER_MAP={
+  'Present+Simple':{formula:'V1 / V1+s',verb:'lives',cls:'pill-s',say:'Present Simple: V1 for habit or fact. Add S for he, she, it.'},
+  'Present+Continuous':{formula:'am/is/are + V-ing',verb:'is living',cls:'pill-c',say:'Present Continuous: is living. The action is happening right now.'},
+  'Present+Perfect':{formula:'have/has + V3',verb:'has lived',cls:'pill-p',say:'Present Perfect: has lived. The past action has a result now.'},
+  'Present+Perfect Continuous':{formula:'have/has been + V-ing',verb:'has been living',cls:'pill-pc',say:'Present Perfect Continuous: has been living. Started past, still ongoing.'},
+  'Past+Simple':{formula:'V2',verb:'lived',cls:'pill-s',say:'Past Simple: V2. The action is finished.'},
+  'Past+Continuous':{formula:'was/were + V-ing',verb:'was living',cls:'pill-c',say:'Past Continuous: was living. The action was in progress at a past moment.'},
+  'Past+Perfect':{formula:'had + V3',verb:'had lived',cls:'pill-p',say:'Past Perfect: had lived. This happened first, before another past action.'},
+  'Past+Perfect Continuous':{formula:'had been + V-ing',verb:'had been living',cls:'pill-pc',say:'Past Perfect Continuous: had been living. Ongoing action before another past event.'},
+  'Future+Simple':{formula:'will + V1',verb:'will live',cls:'pill-s',say:'Future Simple: will live. Prediction or promise.'},
+  'Future+Continuous':{formula:'will be + V-ing',verb:'will be living',cls:'pill-c',say:'Future Continuous: will be living. In progress at a specific future moment.'},
+  'Future+Perfect':{formula:'will have + V3',verb:'will have lived',cls:'pill-p',say:'Future Perfect: will have lived. Completed before a future deadline.'},
+  'Future+Perfect Continuous':{formula:'will have been + V-ing',verb:'will have been living',cls:'pill-pc',say:'Future Perfect Continuous: will have been living. Duration up to a future point.'},
+};
+const BUILDER_PASSIVE={
+  'Present+Simple':{formula:'is/are + V3',verb:'is known',cls:'pill-pas',say:'Present Passive: is known. Focus on the action, not who does it.'},
+  'Present+Continuous':{formula:'is/are being + V3',verb:'is being reviewed',cls:'pill-pas',say:'Present Continuous Passive: is being reviewed. The action is in progress now.'},
+  'Present+Perfect':{formula:'has/have been + V3',verb:'has been known',cls:'pill-pas',say:'Present Perfect Passive: has been known. Completed with a present result.'},
+  'Present+Perfect Continuous':{formula:'has/have been being + V3',verb:'has been being tested',cls:'pill-pas',say:'Present Perfect Continuous Passive: rare form emphasising ongoing passive action.'},
+  'Past+Simple':{formula:'was/were + V3',verb:'was known',cls:'pill-pas',say:'Past Passive: was known. The action happened in the past.'},
+  'Past+Continuous':{formula:'was/were being + V3',verb:'was being built',cls:'pill-pas',say:'Past Continuous Passive: was being built. Ongoing at a past moment.'},
+  'Past+Perfect':{formula:'had been + V3',verb:'had been known',cls:'pill-pas',say:'Past Perfect Passive: had been known. Completed before another past event.'},
+  'Past+Perfect Continuous':{formula:'had been being + V3',verb:'had been being discussed',cls:'pill-pas',say:'Past Perfect Continuous Passive: ongoing passive action before another past event.'},
+  'Future+Simple':{formula:'will be + V3',verb:'will be known',cls:'pill-pas',say:'Future Passive: will be known. The action will happen in the future.'},
+  'Future+Continuous':{formula:'will be being + V3',verb:'will be being reviewed',cls:'pill-pas',say:'Future Continuous Passive: will be being reviewed. In progress at a future moment.'},
+  'Future+Perfect':{formula:'will have been + V3',verb:'will have been known',cls:'pill-pas',say:'Future Perfect Passive: will have been known. Completed before a future deadline.'},
+  'Future+Perfect Continuous':{formula:'will have been being + V3',verb:'will have been being tested',cls:'pill-pas',say:'Future Perfect Continuous Passive: duration of passive action up to a future point.'},
+};
+let selTime=null,selAspect=null,selVoice='Active';
+
+// KAI RESPONSES
+const KR=[
+  [/formula|build|system|8|combine/i,'The 8 formula system: TIME (V1 = Present, V2 = Past, will + V1 = Future) + ASPECT (Simple = nothing extra, Continuous = be + V-ing, Perfect = have + V3, Perfect Continuous = have been + V-ing). Combine them to get any tense!'],
+  [/present simple|v1|habit|every day|always/i,'Present Simple = V1. For he, she, it — add S. Signals: always, every day, usually, never. Example: She lives here.'],
+  [/past simple|v2|yesterday|ago|finished/i,'Past Simple = V2. Finished action. Regular: add -ed. Irregular: go went, write wrote, live lived. Signals: yesterday, last week, ago.'],
+  [/present continuous|right now|is living|v-?ing/i,'Present Continuous = am, is, or are + V-ing. Action happening right now. Signals: now, at the moment, look, listen.'],
+  [/past continuous|was living|were living/i,'Past Continuous = was or were + V-ing. Action in progress at a specific past moment. Often paired with Past Simple: was living WHEN it happened.'],
+  [/present perfect|have lived|has lived|already|just|yet|ever|never|since|for/i,'Present Perfect = have or has + V3. Past action with a present result. No specific time! Signals: already, just, yet, ever, never, since, for.'],
+  [/past perfect|had lived|earlier past/i,'Past Perfect = had + V3. The earlier past. Two events: the first one gets had + V3. She had lived there before she moved.'],
+  [/future simple|will live|will.*v1/i,'Future Simple = will + V1. Will never changes. Uses: prediction, promise, spontaneous decision.'],
+  [/perfect continuous|has been|have been|had been|duration|how long/i,'Perfect Continuous = have been + V-ing (or had been for past). Emphasises duration. Signals: for, since, how long.'],
+  [/future continuous|will be living/i,'Future Continuous = will be + V-ing. What will be in progress at a specific future moment.'],
+  [/future perfect|will have lived/i,'Future Perfect = will have + V3. Completed before a future deadline. Signal: by plus a future time.'],
+  [/passive|be.*v3|by.*agent|is.*built|was.*built/i,'Passive Voice = be + V3. The tense of be shows when: is or are = present, was or were = past, will be = future. Focus on the action, not who does it.'],
+  [/v3|past participle/i,'V3 is the past participle. Regular: add -ed, so live becomes lived. Irregular examples: go becomes gone, see becomes seen, write becomes written, take becomes taken.'],
+  [/backwards|identify|decompose|which tense/i,'Backwards reading: start from the last verb. Identify its form — V1, V2, V3, or V-ing. Then identify the auxiliary verbs. Match TIME + ASPECT to the formula. For example: had been living — had = Past Perfect, been living = Continuous. So: Past + Perfect Continuous.'],
+  [/hint|help|stuck|confused/i,'Look at the time word first! Yesterday or ago means Past. Now or right now means Continuous. Already, just, or yet means Perfect. By plus a time means Future Perfect. Will means Future Simple.'],
+  [/hello|hi|hey/i,'Hello! I am Kai. Ask me how to build any tense using the formula system and I will explain step by step!'],
+  [/.*/,'Try asking about a specific tense — for example: how do I form Past Perfect Continuous? Or ask: what is the formula for Present Passive?'],
+];
+function kaiReply(q){for(const[p,r]of KR)if(p.test(q))return r;return'Ask me about any tense formula!';}
+
+// KAI FLOAT
+function toggleKai(){
+  kaiOpen=!kaiOpen;
+  document.getElementById('kai-panel').classList.toggle('open',kaiOpen);
+  document.getElementById('kai-badge').classList.remove('show');
+  if(kaiOpen){
+    // Show AI stats in panel
+    const stats=document.getElementById('ai-stats-panel');
+    if(stats&&AI.totalAnswered>0){
+      const acc=aiAccuracy();
+      const streak=AI.correctStreak;
+      stats.style.display='block';
+      stats.innerHTML=`🤖 AI Stats: ${acc}% accuracy · ${AI.totalCorrect}/${AI.totalAnswered} correct${streak>1?' · 🔥 '+streak+' streak':''}${AI.weakTenses.length?' · Focus: '+AI.weakTenses.slice(-1)[0]:''}`;
+    }
+    setTimeout(()=>document.getElementById('kinp').focus(),100);
+  }
+}
+function kSay(txt){
+  const el=document.getElementById('kfeed');if(!el)return;
+  el.innerHTML='';
+  const d=document.createElement('div');d.className='km';
+  d.innerHTML=txt.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+  el.appendChild(d);
+  if(!kaiOpen)document.getElementById('kai-badge').classList.add('show');
+}
+function askKai(){
+  const inp=document.getElementById('kinp'),v=inp.value.trim();if(!v)return;
+  const el=document.getElementById('kfeed');el.innerHTML='';
+  const u=document.createElement('div');u.className='ku';u.textContent=v;el.appendChild(u);
+  inp.value='';
+  const r=kaiReply(v);
+  scheduleSpeech(()=>{
+    const d=document.createElement('div');d.className='km';d.innerHTML=r.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');el.appendChild(d);speak(r);
+  },300);
+}
+
+// NAV
+function goTo(id){
+  stopSpeech();
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  S.lastScreen=id;
+  saveProgress();
+  window.scrollTo(0,0);
+  const kf=document.getElementById('kai-float');
+  kf.classList.toggle('show',['sc-fmap','sc-game','sc-prac','sc-exam'].includes(id));
+  if(['sc-fmap','sc-game','sc-prac','sc-exam','sc-land'].includes(id))setTimeout(()=>initFoxLotties(),100);
+}
+function startApp(){
+  const n=document.getElementById('sname').value.trim();
+  if(!n){document.getElementById('sname').focus();document.getElementById('sname').style.borderColor='var(--coral)';return;}
+  S.name=n;document.getElementById('nhi').textContent=n;saveProgress();goTo('sc-grade');
+}
+function pickGrade(g){
+  S.grade=g;
+  document.getElementById('vhi').textContent=S.name;
+  saveProgress();
+  goTo('sc-voice');
+}
+function pickDictation(on){
+  audioOn=on;
+  syncAudioToggles();
+  buildFmap();
+  saveProgress();
+  goTo('sc-fmap');
+  if(on)scheduleSpeech(()=>speak('Welcome to the Formula Map. Every English tense is built from TIME plus ASPECT. Click any cell to see it animated, or press Start to begin from Unit 1.'),350);
+}
+function printCert(){
+  stopSpeech();
+  window.print();
+}
+function reset(){
+  stopSpeech();
+  S.name='';S.grade='';S.step=0;S.pi=0;S.ps=0;S.ei=0;S.es=0;S.ans=false;S.lastScreen='sc-land';
+  AI.stepHistory=[];AI.wrongAnswers=[];AI.correctStreak=0;AI.totalCorrect=0;AI.totalAnswered=0;
+  AI.weakTenses=[];AI.strongTenses=[];AI.timePerStep={};AI._stepStart=0;
+  try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
+  const bar=document.getElementById('continue-bar');if(bar)bar.classList.remove('show');
+}
+function skipToExam(){if(confirm('Skip to the final exam? You can always review lessons from the Formula Map.'))startExam();}
+
+// BUILD FORMULA MAP TABLE
+function buildFmap(){
+  const tb=document.getElementById('fmap-body');tb.innerHTML='';
+  FMAP_ROWS.forEach(row=>{
+    const tr=document.createElement('tr');
+    let html=`<td>${row.time}</td>`;
+    row.cells.forEach(c=>{
+      html+=`<td><button class="fmc ${c.cls}" onclick="goLesson(${c.idx})"><div class="fmc-f">${c.formula}</div><div class="fmc-e">${c.ex}</div></button></td>`;
+    });
+    tr.innerHTML=html;tb.appendChild(tr);
+  });
+}
+function goLesson(idx){S.step=idx;goTo('sc-game');renderStep();}
+function goUnit(idx){S.step=idx;goTo('sc-game');renderStep();}
+
+// TIMELINE BUILDER
+function buildTL(tl){
+  if(!tl)return'';
+  const{t,col}=tl;
+  let h='';
+  if(t==='repeat'){
+    [{x:18,p:'above'},{x:36,p:'below'},{x:54,p:'above'}].forEach(d=>{
+      h+=`<div class="tl-dot" style="left:${d.x}%;background:${col}"></div>
+          <div class="tl-lbl-${d.p}" style="left:${d.x}%;color:${col}">✓</div>`;
+    });
+    h+=`<div style="position:absolute;top:50%;left:64%;transform:translateY(-50%);font-size:9.5px;font-weight:700;color:${col}">→ repeats always</div>`;
+  }else if(t==='past-dot'){
+    h+=`<div class="tl-dot" style="left:30%;background:${col}"></div>
+        <div class="tl-lbl-above" style="left:30%;color:${col}">action</div>
+        <div class="tl-lbl-below" style="left:30%;color:${col}">✗ finished</div>`;
+  }else if(t==='now-ongoing'){
+    h+=`<div class="tl-bar" style="left:58%;width:26%;background:${col};opacity:.85"></div>
+        <div style="position:absolute;top:26%;left:60%;font-size:9px;font-weight:700;color:${col}">happening →</div>`;
+  }else if(t==='past-ongoing'){
+    h+=`<div class="tl-bar" style="left:22%;width:26%;background:${col};opacity:.8"></div>
+        <div style="position:absolute;top:26%;left:24%;font-size:9px;font-weight:700;color:${col}">ongoing…</div>
+        <div class="tl-dot" style="left:50%;background:var(--coral);width:14px;height:14px;z-index:3"></div>
+        <div class="tl-lbl-above" style="left:50%;color:var(--coral)">interrupted!</div>`;
+  }else if(t==='past-to-now'){
+    h+=`<div class="tl-dot" style="left:30%;background:${col}"></div>
+        <div class="tl-lbl-above" style="left:30%;color:${col}">happened</div>
+        <div style="position:absolute;top:calc(50% - 1.5px);left:31%;width:28%;height:3px;background:linear-gradient(90deg,${col},var(--teal));border-radius:2px"></div>
+        <div style="position:absolute;bottom:14px;left:53%;font-size:9px;font-weight:700;color:var(--teal)">result now →</div>`;
+  }else if(t==='past-to-now-ongoing'){
+    h+=`<div class="tl-dot" style="left:20%;background:${col}"></div>
+        <div class="tl-lbl-above" style="left:20%;color:${col}">started</div>
+        <div class="tl-bar" style="left:21%;width:44%;background:${col};opacity:.7"></div>
+        <div style="position:absolute;bottom:14px;left:60%;font-size:9px;font-weight:700;color:${col}">still ongoing →</div>`;
+  }else if(t==='passive'){
+    h+=`<div style="position:absolute;inset:14px 20px;border:2px dashed ${col};border-radius:8px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.4)">
+          <span style="font-size:11px;font-weight:700;color:${col}">focus: ACTION — not who does it</span>
+        </div>`;
+  }else if(t==='future'){
+    h+=`<div class="tl-dot" style="left:75%;background:${col}"></div>
+        <div class="tl-lbl-above" style="left:75%;color:${col}">future →</div>`;
+  }
+  return h;
+}
+
+// PILL COLORS
+const PILL_STYLE={
+  'pill-base':'background:var(--bg2);border-color:var(--bd2);color:var(--ink)',
+  'pill-s':'background:var(--teall);border-color:rgba(15,144,112,.35);color:var(--teal)',
+  'pill-c':'background:var(--indigol);border-color:rgba(74,64,224,.35);color:var(--indigo)',
+  'pill-p':'background:var(--amberl);border-color:rgba(200,130,10,.35);color:var(--amber)',
+  'pill-pc':'background:var(--rosel);border-color:rgba(217,48,96,.35);color:var(--rose)',
+  'pill-pas':'background:var(--bg3);border-color:var(--bd2);color:var(--ink2)',
+};
+
+// RENDER STEP
+// ══════ FORMULA-FIRST CHAIN ANIMATION ══════
+// Shows formula components first, then builds the verb backwards step by step
+function renderChainAnimation(chain, container){
+  if(!chain||!chain.length){container.innerHTML='';return;}
+
+  // Build formula header row (show TIME | ASPECT components)
+  const formulaItems=chain.filter(c=>c.isFormula);
+  const transformItems=chain.filter(c=>!c.isFormula);
+
+  let html=`<div style="margin-bottom:20px">
+    <div style="font-size:9.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Formula components</div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+      ${chain.filter(c=>c.isFormula).map((c,i)=>`
+        <div class="fcomp" id="fcomp${i}" style="opacity:0;transform:translateY(6px);transition:all .35s">
+          <div style="padding:8px 14px;border-radius:9px;border:2.5px solid;${PILL_STYLE[c.cls]||''};font-family:'Nunito',sans-serif;font-weight:900;font-size:16px;text-align:center;min-width:60px">${c.verb}</div>
+          <div style="font-size:9px;color:var(--ink3);text-align:center;margin-top:3px;font-weight:600">${c.label}</div>
+        </div>
+        ${i<chain.filter(c=>c.isFormula).length-1?`<div id="fcplus${i}" style="font-size:22px;color:var(--bd2);opacity:0;transition:opacity .3s;margin-top:-10px">+</div>`:''}
+      `).join('')}
+    </div>
+  </div>
+  <div>
+    <div style="font-size:9.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Step-by-step build</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      ${chain.filter(c=>!c.isFormula).map((c,i,arr)=>`
+        <div class="tstep" id="tstep${i}" style="display:flex;align-items:center;gap:8px;opacity:0;transform:translateX(-10px);transition:all .4s ease">
+          <div style="width:160px;flex-shrink:0;text-align:right;font-size:10px;font-weight:700;color:var(--ink3)">${c.label}</div>
+          <div style="font-size:18px;color:var(--bd2);flex-shrink:0">→</div>
+          <div style="padding:9px 16px;border-radius:9px;border:2px solid;${PILL_STYLE[c.cls]||''};font-family:'Nunito',sans-serif;font-weight:900;font-size:17px">${c.verb}</div>
+          ${c.note?`<div style="font-size:11px;color:var(--ink3);font-style:italic">${c.note}</div>`:''}
+        </div>
+        ${i<arr.length-1?`<div id="tconn${i}" style="display:flex;align-items:center;padding:2px 0 2px 176px;opacity:0;transition:opacity .3s"><div style="width:2px;height:16px;background:var(--bd);margin-left:8px"></div><div style="font-size:9.5px;color:var(--ink3);margin-left:5px">${c.connNote||''}</div></div>`:''}
+      `).join('')}
+    </div>
+  </div>`;
+  container.innerHTML=html;
+
+  // Animate formula components first — use direct style props, not cssText.replace
+  const fcomps=chain.filter(c=>c.isFormula);
+  fcomps.forEach((c,i)=>{
+    setTimeout(()=>{
+      const el=document.getElementById('fcomp'+i);
+      const plus=document.getElementById('fcplus'+i);
+      if(el){el.style.opacity='1';el.style.transform='none';}
+      if(plus){plus.style.opacity='1';}
+    },200+i*400);
+  });
+
+  // Then animate transform steps
+  const tsteps=chain.filter(c=>!c.isFormula);
+  const formulaDelay=Math.max(fcomps.length*400+600,800);
+  tsteps.forEach((c,i)=>{
+    setTimeout(()=>{
+      const el=document.getElementById('tstep'+i);
+      if(el){el.style.opacity='1';el.style.transform='none';}
+      const conn=document.getElementById('tconn'+i);
+      if(conn)setTimeout(()=>{conn.style.opacity='1';},300);
+    },formulaDelay+i*900);
+  });
+}
+
+function renderStep(){aiRecordStepStart();
+  stopSpeech();
+  const step=STEPS[S.step];
+  const total=STEPS.length;
+  // Override drag with grade vocabulary if available
+  const vdrag=VOCAB[S.grade]?.drag?.[S.step];
+  const drag=vdrag||step.drag;
+
+  // Progress
+  const pct=Math.round((S.step/total)*100);
+  document.getElementById('gt-prog').style.width=pct+'%';
+  document.getElementById('gt-step').textContent=`Step ${S.step+1} / ${total}`;
+  document.getElementById('g-bk').style.opacity=S.step===0?'0.3':'1';
+  document.getElementById('g-nx').textContent=S.step===total-1?'Go to Practice →':'Next →';
+
+  // Kai bar
+  document.getElementById('kb-unit').textContent=step.unit;
+  document.getElementById('kb-title').textContent=step.title;
+  document.getElementById('kb-msg').innerHTML=step.kaiSay;
+  scheduleSpeech(()=>speak(step.kaiSay),320);
+
+  // Render left and right
+  const left=document.getElementById('gb-left');
+  const right=document.getElementById('gb-right');
+
+  // ── BUILDER (Unit 4) ──
+  if(step.type==='builder'){
+    selTime=null;selAspect=null;selVoice='Active';
+    left.innerHTML=`
+      <div class="verb-chain">
+        <div class="vc-title">🎮 Build a tense: pick VOICE, TIME, then ASPECT</div>
+        <div class="vc-body" style="padding:20px">
+          <div style="margin-bottom:18px">
+            <div style="font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px">1. Choose VOICE</div>
+            <div style="display:flex;gap:9px">
+              <button onclick="pickVoice('Active',this)" style="flex:1;padding:10px;border-radius:9px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer" class="voice-btn">Active</button>
+              <button onclick="pickVoice('Passive',this)" style="flex:1;padding:10px;border-radius:9px;border:2px solid var(--bd2);background:var(--bg2);font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer" class="voice-btn">Passive</button>
+            </div>
+          </div>
+          <div style="margin-bottom:18px">
+            <div style="font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px">2. Choose TIME</div>
+            <div style="display:flex;gap:9px">
+              ${TIMES.map(t=>`<button onclick="pickTime('${t}',this)" style="flex:1;padding:10px;border-radius:9px;border:2px solid var(--bd2);background:var(--bg2);font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;cursor:pointer;transition:all .18s" class="time-btn">${t}</button>`).join('')}
+            </div>
+          </div>
+          <div style="margin-bottom:18px">
+            <div style="font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px">3. Choose ASPECT</div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap">
+              ${ASPECTS.map(a=>`<button onclick="pickAspect('${a}',this)" style="flex:1;padding:10px;border-radius:9px;border:2px solid var(--bd2);background:var(--bg2);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;transition:all .18s;min-width:120px" class="asp-btn">${a}</button>`).join('')}
+            </div>
+          </div>
+          <div id="builder-result" style="margin-top:4px"></div>
+        </div>
+      </div>`;
+    right.innerHTML=`
+      <div class="tl-card">
+        <div class="tl-title">Formula Map — try all 24 combinations</div>
+        <div style="padding:16px;font-size:13px;color:var(--ink2);line-height:1.7">
+          Pick <b>Active</b> or <b>Passive</b> voice, then TIME + ASPECT. The formula assembles itself and Kai explains it.<br><br>
+          <b>12 active + 12 passive combinations.</b> Every one is a real English tense pattern.
+        </div>
+      </div>
+      ${step.examples.length?`<div class="ex-card"><div class="ex-title">📝 All tenses at a glance</div><div class="ex-list">
+        ${TIMES.map(t=>ASPECTS.map(a=>{const k=`${t}+${a}`;const m=BUILDER_MAP[k];return m?`<div class="ex-item"><div class="ex-e">${m.verb}</div><div class="ex-n">${t} + ${a} = ${m.formula}</div></div>`:''}).join('')).join('')}
+      </div></div>`:''}`;
+    return;
+  }
+
+  // ── BACKWARDS (Unit 5) ──
+  if(step.type==='backwards'){
+    backIdx=0;renderBackwards(left,right);return;
+  }
+
+  // ── CHAIN / BASE-FORMS — formula-first backward build model ──
+  left.innerHTML=`
+    <div class="verb-chain">
+      <div class="vc-title">🔬 Formula → Verb transformation</div>
+      <div class="vc-body" id="chain-body"></div>
+    </div>`;
+  renderChainAnimation(step.chain, document.getElementById('chain-body'));
+
+  // Right: timeline + drag + examples
+  const tlHTML=step.tl?`
+    <div class="tl-card">
+      <div class="tl-title">📅 Timeline</div>
+      <div class="tl-canvas">
+        <div class="tl-line"></div>
+        <div class="tl-now"></div>
+        ${buildTL(step.tl)}
+      </div>
+      <div class="tl-cap">Left = past · NOW = vertical line · Right = future</div>
+    </div>`:'';
+
+  let dragHTML='';
+  if(drag){
+    const sentHTML=drag.s.map(w=>w==='{V}'
+      ?`<span class="vslot" id="vslot" ondragover="dvOv(event)" ondrop="dvDrop(event)">drop here</span>`
+      :`<span class="ds-w">${w}</span>`).join(' ');
+    const vbHTML=drag.vs.map((v,i)=>`<span class="vc" id="vc${i}" draggable="true" data-v="${v}" ondragstart="dvStart(event)" ontouchstart="tvS(event)" ontouchmove="tvM(event)" ontouchend="tvE(event)">${v}</span>`).join('');
+    dragHTML=`
+      <div class="drag-card">
+        <div class="drag-title">🎯 Drag the correct form</div>
+        <div class="drag-body">
+          <div class="drag-sent" id="dsw" ondragover="dvOv(event)" ondrop="dvDrop(event)">${sentHTML}</div>
+          <div class="drag-fb" id="drag-fb"></div>
+          <div style="font-size:10px;color:var(--ink3);margin-bottom:7px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Options:</div>
+          <div class="vbank">${vbHTML}</div>
+        </div>
+      </div>`;
+  }
+
+  const exHTML=step.examples.length?`
+    <div class="ex-card">
+      <div class="ex-title">📝 Examples</div>
+      <div class="ex-list">${step.examples.map((e,i)=>`<div class="ex-item" style="animation-delay:${i*.1}s"><div class="ex-e">${e.e}</div><div class="ex-n">${e.n}</div></div>`).join('')}</div>
+    </div>`:'';
+
+  right.innerHTML=tlHTML+dragHTML+exHTML;
+}
+
+// BUILDER interactions
+function pickVoice(v,btn){
+  selVoice=v;
+  document.querySelectorAll('.voice-btn').forEach(b=>{b.style.background='var(--bg2)';b.style.color='var(--ink)';b.style.borderColor='var(--bd2)';});
+  btn.style.background='var(--ink)';btn.style.color='#fff';btn.style.borderColor='var(--ink)';
+  showBuilderResult();
+}
+function pickTime(t,btn){
+  selTime=t;
+  document.querySelectorAll('.time-btn').forEach(b=>b.style.background='var(--bg2)');
+  btn.style.background='var(--ink)';btn.style.color='#fff';btn.style.borderColor='var(--ink)';
+  showBuilderResult();
+}
+function pickAspect(a,btn){
+  selAspect=a;
+  document.querySelectorAll('.asp-btn').forEach(b=>{b.style.background='var(--bg2)';b.style.color='var(--ink)';b.style.borderColor='var(--bd2)';});
+  btn.style.background='var(--indigo)';btn.style.color='#fff';btn.style.borderColor='var(--indigo)';
+  showBuilderResult();
+}
+function showBuilderResult(){
+  const el=document.getElementById('builder-result');if(!el)return;
+  if(!selTime||!selAspect){el.innerHTML='';return;}
+  const key=`${selTime}+${selAspect}`;
+  const map=selVoice==='Passive'?BUILDER_PASSIVE:BUILDER_MAP;
+  const m=map[key];
+  if(!m){el.innerHTML='<div style="color:var(--ink3);font-size:13px">Pick Active or Passive, then choose TIME and ASPECT.</div>';return;}
+  const aspCls=selAspect==='Simple'?'pill-s':selAspect==='Continuous'?'pill-c':selAspect==='Perfect'?'pill-p':'pill-pc';
+  const pillCls=selVoice==='Passive'?'pill-pas':aspCls;
+  const timePart=selVoice==='Passive'?(selTime==='Present'?'is/are':selTime==='Past'?'was/were':'will be'):(selTime==='Present'?'V1':selTime==='Past'?'V2':'will');
+  el.innerHTML=`
+    <div style="background:var(--bg2);border-radius:var(--r);padding:18px;border:1.5px solid var(--bd);animation:fadeU .3s ease">
+      <div style="font-size:10px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">${selVoice} · ${selTime} + ${selAspect}</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="padding:8px 16px;border-radius:8px;border:2px solid;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;${PILL_STYLE[pillCls]}">${selTime} = ${timePart}</div>
+        <span style="font-size:20px;color:var(--ink3)">+</span>
+        <div style="padding:8px 16px;border-radius:8px;border:2px solid;font-family:'Nunito',sans-serif;font-weight:800;font-size:15px;${PILL_STYLE[pillCls]}">${selAspect}</div>
+        <span style="font-size:20px;color:var(--ink3)">=</span>
+        <div style="padding:10px 20px;border-radius:9px;border:2.5px solid;font-family:'Nunito',sans-serif;font-weight:900;font-size:20px;${PILL_STYLE[pillCls]};animation:resultBounce .5s ease">${m.verb}</div>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:var(--ink3)">Formula: <b style="color:var(--ink)">${m.formula}</b></div>
+    </div>`;
+  speakDebounced(m.say);kSay(`**${selVoice} · ${selTime} + ${selAspect}** = ${m.formula} → "${m.verb}"`);
+}
+
+// BACKWARDS
+function renderBackwards(left,right){
+  const b=BACKWARDS[backIdx%BACKWARDS.length];
+  left.innerHTML=`
+    <div class="verb-chain">
+      <div class="vc-title">🔍 Decompose the formula — Unit 5</div>
+      <div class="vc-body" style="padding:20px">
+        <div style="font-size:13px;color:var(--ink2);margin-bottom:14px;line-height:1.6">Read the sentence. Find the highlighted verb. Work backwards to identify: which TIME and which ASPECT was used?</div>
+        <div style="padding:14px 18px;background:var(--bg2);border-radius:var(--rs);border:1.5px solid var(--bd);font-size:16px;font-weight:600;margin-bottom:18px;line-height:1.7">
+          ${b.sentence.replace(b.target,`<span style="background:var(--corall);color:var(--coral);border-radius:4px;padding:1px 5px;border-bottom:2px solid var(--coral)">${b.target}</span>`)}
+        </div>
+        <div style="margin-bottom:12px">
+          <div style="font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">What TIME is this?</div>
+          <div style="display:flex;gap:8px">
+            ${TIMES.map(t=>`<button onclick="checkBackwards('time','${t}',this,'${b.time}','${b.aspect}','${b.formula.replace(/'/g,"\\'")}','${b.target}')" style="flex:1;padding:9px;border-radius:8px;border:2px solid var(--bd2);background:var(--bg2);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;transition:all .18s">${t}</button>`).join('')}
+          </div>
+        </div>
+        <div id="back-aspect-row" style="display:none;margin-bottom:12px">
+          <div style="font-size:10.5px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">What ASPECT is this?</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            ${ASPECTS.map(a=>`<button onclick="checkBackwards('aspect','${a}',this,'${b.time}','${b.aspect}','${b.formula.replace(/'/g,"\\'")}','${b.target}')" style="flex:1;padding:9px;border-radius:8px;border:2px solid var(--bd2);background:var(--bg2);font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;cursor:pointer;transition:all .18s;min-width:120px">${a}</button>`).join('')}
+          </div>
+        </div>
+        <div id="back-result"></div>
+      </div>
+    </div>`;
+  right.innerHTML=`
+    <div class="ex-card">
+      <div class="ex-title">📖 How to read backwards</div>
+      <div class="ex-list">
+        <div class="ex-item"><div class="ex-e">Step 1: Find the last main verb</div><div class="ex-n">Identify its form — V3 or V-ing</div></div>
+        <div class="ex-item"><div class="ex-e">Step 2: Look at auxiliaries</div><div class="ex-n">had? have? will? been? was?</div></div>
+        <div class="ex-item"><div class="ex-e">Step 3: Match to TIME</div><div class="ex-n">had / was / were → PAST · will → FUTURE · have/is/am → PRESENT</div></div>
+        <div class="ex-item"><div class="ex-e">Step 4: Match to ASPECT</div><div class="ex-n">V-ing → Continuous · V3 → Perfect · been+V-ing → Perfect Continuous</div></div>
+      </div>
+    </div>`;
+}
+function checkBackwards(type,val,btn,corrTime,corrAsp,formula,target){
+  const correct=type==='time'?corrTime:corrAsp;
+  const isCorrect=val===correct;
+  btn.style.background=isCorrect?'var(--teal)':'var(--coral)';
+  btn.style.color='#fff';btn.style.borderColor=isCorrect?'var(--teal)':'var(--coral)';
+  document.querySelectorAll(type==='time'?'.time-btn':'.asp-btn').forEach(b=>b.disabled=true);
+  if(type==='time'){
+    if(isCorrect){
+      speak(`Correct! The time is ${corrTime}. Now identify the aspect.`);
+      setTimeout(()=>document.getElementById('back-aspect-row').style.display='block',400);
+    }else{
+      speak(`Not quite. The time is ${corrTime} — look for the auxiliary verbs had, was, or will.`);
+      setTimeout(()=>{document.getElementById('back-aspect-row').style.display='block';},600);
+    }
+  }else{
+    const res=document.getElementById('back-result');
+    if(isCorrect){
+      res.innerHTML=`<div style="margin-top:12px;padding:14px;background:var(--teall);border-radius:var(--rs);border:1px solid rgba(15,144,112,.2);color:var(--teal)"><b>✓ Correct!</b> ${corrTime} + ${corrAsp} → formula: <b>${formula}</b>. You identified the tense of "${target}" by reading backwards!</div>`;
+      speak(`Excellent! ${corrTime} plus ${corrAsp}. Formula: ${formula}. You decomposed the tense correctly!`);
+    }else{
+      res.innerHTML=`<div style="margin-top:12px;padding:14px;background:var(--corall);border-radius:var(--rs);border:1px solid rgba(255,87,51,.2);color:var(--coral)"><b>✗</b> The aspect is <b>${corrAsp}</b>. Formula: <b>${formula}</b>. "${target}" = ${corrTime} + ${corrAsp}.</div>`;
+      speak(`The aspect is ${corrAsp}. Formula: ${formula}. "${target}" is ${corrTime} plus ${corrAsp}.`);
+    }
+    setTimeout(()=>{
+      if(backIdx<BACKWARDS.length-1){
+        backIdx++;
+        const l=document.getElementById('gb-left'),r=document.getElementById('gb-right');
+        setTimeout(()=>renderBackwards(l,r),1200);
+      }
+    },2000);
+  }
+}
+
+// DRAG
+let _dragEl=null,_ghost=null,_tEl=null,_tClone=null;
+function dvStart(e){_dragEl=e.currentTarget;_dragEl.classList.add('dragging');_ghost=document.createElement('div');_ghost.className='ghost';_ghost.textContent=_dragEl.dataset.v;document.body.appendChild(_ghost);e.dataTransfer.effectAllowed='move';}
+function dvOv(e){e.preventDefault();const s=document.getElementById('vslot');if(s&&!s.classList.contains('ok'))s.classList.add('hover');const d=document.getElementById('dsw');if(d)d.classList.add('hover');}
+function dvDrop(e){
+  e.preventDefault();rmG();
+  const sl=document.getElementById('vslot'),dw=document.getElementById('dsw');
+  if(sl)sl.classList.remove('hover');if(dw)dw.classList.remove('hover');
+  if(!_dragEl||!sl)return;
+  const step=STEPS[S.step];
+  const vd=VOCAB[S.grade]?.drag?.[S.step];
+  const drag=vd||step.drag;
+  const v=_dragEl.dataset.v,ans=drag?.ans;
+  const tense=drag?.ten||step.title;
+  if(v===ans){
+    sl.textContent=v;sl.classList.add('ok');_dragEl.classList.add('used');
+    showFB(true,`✓ Correct! "${v}" — that's the right formula form.`);
+    speak(`Correct! ${v} — well done!`);
+    aiRecordAnswer(true,tense);
+  }else{
+    sl.classList.add('bad');setTimeout(()=>sl.classList.remove('bad'),500);
+    showFB(false,`✗ "${v}" doesn't fit. Think about the formula and try another.`);
+    speak(`Not quite. Think about the formula and try again.`);
+    aiRecordAnswer(false,tense);
+  }
+  _dragEl.classList.remove('dragging');_dragEl=null;
+}
+document.addEventListener('dragover',e=>{if(_ghost){_ghost.style.left=(e.clientX-44)+'px';_ghost.style.top=(e.clientY-18)+'px';}});
+document.addEventListener('dragend',()=>{rmG();if(_dragEl){_dragEl.classList.remove('dragging');_dragEl=null;}const s=document.getElementById('vslot');if(s)s.classList.remove('hover');});
+function rmG(){if(_ghost&&_ghost.parentNode){_ghost.parentNode.removeChild(_ghost);_ghost=null;}}
+function showFB(ok,msg){const f=document.getElementById('drag-fb');f.className='drag-fb on '+(ok?'fb-ok':'fb-no');f.textContent=msg;}
+function tvS(e){_tEl=e.currentTarget;const r=_tEl.getBoundingClientRect();_tClone=_tEl.cloneNode(true);_tClone.style.cssText=`position:fixed;pointer-events:none;z-index:9999;opacity:.85;left:${r.left}px;top:${r.top}px;transform:rotate(-3deg);border:2px solid var(--coral);border-radius:8px;padding:8px 14px;font-family:'Nunito',sans-serif;font-weight:700;background:white;`;document.body.appendChild(_tClone);}
+function tvM(e){if(!_tClone)return;e.preventDefault();const t=e.touches[0];_tClone.style.left=(t.clientX-44)+'px';_tClone.style.top=(t.clientY-18)+'px';}
+function tvE(e){if(!_tClone||!_tEl)return;const t=e.changedTouches[0],sl=document.getElementById('vslot');document.body.removeChild(_tClone);_tClone=null;if(sl){const r=sl.getBoundingClientRect();if(t.clientX>=r.left&&t.clientX<=r.right&&t.clientY>=r.top&&t.clientY<=r.bottom){_dragEl=_tEl;dvDrop({preventDefault:()=>{}});_tEl=null;return;}}_tEl=null;}
+
+// STEP NAV
+function stepNext(){aiRecordStepTime();stopSpeech();
+  if(S.step<STEPS.length-1){S.step++;renderStep();saveProgress();window.scrollTo(0,0);}
+  else{S.pi=0;S.ps=0;goTo('sc-prac');document.getElementById('pp-prog').style.width='70%';renderPrac();}
+}
+function stepBack(){aiRecordStepTime();stopSpeech();if(S.step>0){S.step--;renderStep();saveProgress();window.scrollTo(0,0);}else goTo('sc-fmap');}
+
+// PRACTICE
+function renderPrac(){
+  stopSpeech();
+  const qs=VOCAB[S.grade]?.prac||[];
+  const idx=S.pi;S.ans=false;
+  if(idx>=qs.length){startExam();return;}
+  const q=qs[idx];
+  document.getElementById('p-prog').style.width=((idx/qs.length)*100)+'%';
+  document.getElementById('p-qlbl').textContent=`Q${idx+1} of ${qs.length}`;
+  document.getElementById('p-score').textContent=S.ps;
+  document.getElementById('pp-prog').style.width=(70+(idx/qs.length)*15)+'%';
+  document.getElementById('pk-msg').innerHTML=`Q${idx+1}. ${q.q}${q.s?` — <em style="color:rgba(255,255,255,.5)">${q.s}</em>`:''}`;
+  scheduleSpeech(()=>speak(`Question ${idx+1}. ${q.q}`),280);
+  let html='';
+  if(q.t==='mc'){
+    const opts=q.opts.map((o,i)=>`<button class="mco" onclick="chkMC(this,${i},${q.ans},'${(q.ten||'').replace(/'/g,"\\'")}')">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+    html=`<div class="pcard"><div class="qbadge">Multiple Choice</div><div class="qtext">${q.q}</div><div class="mc">${opts}</div><button class="nxtbtn" id="pnxt" onclick="nxtP()">Next →</button></div>`;
+  }else{
+    const sa=q.ans.replace(/'/g,"\\'"),st=(q.ten||'').replace(/'/g,"\\'");
+    html=`<div class="pcard"><div class="qbadge">Fill in the Blank</div><div class="qtext">${q.q}</div><div class="qsent">${q.s.replace('___','<input class="fi" id="finp" placeholder="type here…" onkeydown="if(event.key===\'Enter\')chkFill(\''+sa+'\',\''+st+'\')">')}</div><button class="subbtn" onclick="chkFill('${sa}','${st}')">Check</button><button class="nxtbtn" id="pnxt" onclick="nxtP()">Next →</button></div>`;
+  }
+  document.getElementById('p-body').innerHTML=html;
+  setTimeout(()=>{const i=document.getElementById('finp');if(i)i.focus();},80);
+}
+function chkMC(btn,chosen,correct,ten){
+  if(S.ans)return;S.ans=true;
+  const opts=document.querySelectorAll('.mco');opts.forEach(o=>o.disabled=true);opts[correct].classList.add('ok');
+  const _ok=chosen===correct;aiRecordAnswer(_ok,ten);
+  if(_ok){S.ps++;document.getElementById('p-score').textContent=S.ps;document.getElementById('pk-msg').innerHTML='✓ <b>Correct!</b> '+kaiReply(ten);speak('Correct! '+kaiReply(ten));}
+  else{btn.classList.add('no');document.getElementById('pk-msg').innerHTML='Answer: "'+opts[correct].textContent.slice(3)+'". '+kaiReply(ten);speak('The correct answer is '+opts[correct].textContent.slice(3)+'. '+kaiReply(ten));}
+  document.getElementById('pnxt').style.display='block';saveProgress();
+}
+function chkFill(correct,ten){
+  if(S.ans)return;const inp=document.getElementById('finp');if(!inp||!inp.value.trim())return;
+  S.ans=true;inp.disabled=true;
+  const ok=fillMatches(inp.value,correct);
+  inp.style.borderColor=ok?'var(--teal)':'var(--coral)';inp.style.color=ok?'var(--teal)':'var(--coral)';
+  aiRecordAnswer(ok,ten);
+  if(ok){S.ps++;document.getElementById('p-score').textContent=S.ps;document.getElementById('pk-msg').innerHTML=`✓ <b>Correct!</b> "${correct}"`;speak('Correct! '+correct);}
+  else{document.getElementById('pk-msg').innerHTML=`✗ Answer: <b>${correct}</b>. ${kaiReply(ten)}`;speak('The answer is '+correct+'. '+kaiReply(ten));}
+  document.getElementById('pnxt').style.display='block';saveProgress();
+}
+function nxtP(){S.pi++;renderPrac();saveProgress();}
+
+// EXAM
+function startExam(){
+  S.ei=0;S.es=0;S.ans=false;
+  goTo('sc-exam');
+  document.getElementById('ep-prog').style.width='85%';
+  renderExam();
+  scheduleSpeech(()=>speak(`Final exam. 10 questions. No hints — trust the formula system. You have got this, ${S.name}!`),320);
+}
+function renderExam(){
+  const qs=VOCAB[S.grade]?.exam||[];
+  const idx=S.ei;
+  if(idx>=qs.length){showResults();return;}
+  const q=qs[idx];S.ans=false;
+  document.getElementById('e-step').textContent=`Exam Q${idx+1}/10`;
+  document.getElementById('ep-prog').style.width=(85+(idx/qs.length)*15)+'%';
+  let html='';
+  if(q.t==='mc'){
+    const opts=q.opts.map((o,i)=>`<button class="mco" onclick="chkEM(this,${i},${q.ans})">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+    html=`<div class="pcard"><div class="qbadge">Q${idx+1}/10</div><div class="qtext">${q.q}</div><div class="mc">${opts}</div><button class="nxtbtn" id="enxt" onclick="nxtE()">Next →</button></div>`;
+  }else{
+    const sa=q.ans.replace(/'/g,"\\'");
+    html=`<div class="pcard"><div class="qbadge">Q${idx+1}/10</div><div class="qtext">${q.q}</div><div class="qsent">${(q.s||'').replace('___','<input class="fi" id="einp" placeholder="type answer…" onkeydown="if(event.key===\'Enter\')chkEF(\''+sa+'\')">')}</div><button class="subbtn" onclick="chkEF('${sa}')">Submit</button><div id="eres" style="display:none;margin-top:9px;padding:9px 13px;border-radius:7px;font-size:13px"></div><button class="nxtbtn" id="enxt" onclick="nxtE()">Next →</button></div>`;
+  }
+  document.getElementById('e-body').innerHTML=html;
+  setTimeout(()=>{const i=document.getElementById('einp');if(i)i.focus();},80);
+}
+function chkEM(btn,chosen,correct){
+  if(S.ans)return;S.ans=true;
+  const opts=document.querySelectorAll('#e-body .mco');opts.forEach(o=>o.disabled=true);opts[correct].classList.add('ok');
+  if(chosen===correct){S.es++;document.getElementById('e-msg').innerHTML='✓ Correct!';}
+  else{btn.classList.add('no');document.getElementById('e-msg').innerHTML=`✗ Answer: ${opts[correct].textContent.slice(3)}`;}
+  document.getElementById('enxt').style.display='block';saveProgress();
+}
+function chkEF(correct){
+  if(S.ans)return;const inp=document.getElementById('einp');if(!inp||!inp.value.trim())return;
+  S.ans=true;inp.disabled=true;
+  const ok=fillMatches(inp.value,correct);
+  inp.style.borderColor=ok?'var(--teal)':'var(--coral)';inp.style.color=ok?'var(--teal)':'var(--coral)';
+  if(ok)S.es++;
+  const r=document.getElementById('eres');r.style.display='block';
+  r.style.background=ok?'var(--teall)':'var(--corall)';r.style.color=ok?'var(--teal)':'var(--coral)';
+  r.textContent=ok?'✓ Correct!':'✗ Answer: '+correct;
+  document.getElementById('enxt').style.display='block';saveProgress();
+}
+function nxtE(){S.ei++;renderExam();saveProgress();}
+function showResults(){
+  const sc=S.es,pct=Math.round(sc/10*100),passed=sc>=7,gr=sc>=9?'A':sc>=7?'B':sc>=5?'C':'D';
+  goTo('sc-exam');
+  document.getElementById('e-body').innerHTML=`
+    <div class="result-card" style="margin:0 auto">
+      <span class="fox-wrap" data-fox-size="90" style="margin:0 auto 8px;display:block"><dotlottie-wc src="https://lottie.host/7039c997-0baf-456c-83bd-cc0320155d5b/lfzDT5Nqn2.lottie" autoplay loop></dotlottie-wc></span>
+      <div class="rsco">${sc}</div><div class="rtot">out of 10 — ${pct}%</div>
+      <div class="rmsg">${passed?`Congratulations, ${S.name}! 🎉`:`Keep going, ${S.name}!`}</div>
+      <div class="rsub">${passed?'You passed! You mastered the formula system.':'You need 7/10 to pass. Review the Formula Map and try again!'}</div>
+      <div class="rbtns">
+        ${passed?`<button class="rcert" onclick="showCert(${sc},'${gr}')">🎓 Get Certificate</button>`:''}
+        <button class="rret" onclick="S.ei=0;S.es=0;renderExam()">Retry Exam</button>
+        <button class="rret" onclick="goTo('sc-fmap')">Formula Map</button>
+      </div>
+    </div>`;
+  document.getElementById('e-msg').textContent=passed?`You passed! ${sc}/10. Get your certificate!`:`Score: ${sc}/10. Review the Formula Map and try again.`;
+  if(passed)speak(`${S.name}, you passed! ${sc} out of 10. Go get your certificate — you mastered all sixteen English tenses!`);
+  else speak(`Score: ${sc} out of 10. Visit the Formula Map and click any tense to review it. You can do this!`);
+  initFoxLotties();
+}
+function showCert(score,grade){
+  const gm={'1-4':'Grades 1–4','6-9':'Grades 6–9','10-11':'Grades 10–11'};
+  const gradeLabel=gm[S.grade]||S.grade;
+  const pct=Math.round(score/10*100)+'%';
+  const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  document.getElementById('cn').textContent=S.name;
+  document.getElementById('cg').textContent=gradeLabel;
+  document.getElementById('c-score').textContent=score+'/10';
+  document.getElementById('c-pct').textContent=pct;
+  document.getElementById('c-grade').textContent=grade;
+  document.getElementById('c-date').textContent=date;
+  goTo('sc-cert');
+  speak('Congratulations, '+S.name+'! Your certificate is ready. Press Print to save it as PDF.');
+}
+
+// INIT
+document.addEventListener('DOMContentLoaded',()=>{
+  primeSpeechVoices();
+  initFoxLotties();
+  restoreSavedSession();
+  syncAudioToggles();
+  const sn=document.getElementById('sname');
+  if(sn){sn.addEventListener('input',()=>sn.style.borderColor='');sn.addEventListener('keydown',e=>{if(e.key==='Enter')startApp();});}
+  const ki=document.getElementById('kinp');
+  if(ki)ki.addEventListener('keydown',e=>{if(e.key==='Enter')askKai();});
+});
+</script>
+</body></html>
